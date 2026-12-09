@@ -36,7 +36,7 @@ final class SkyTerrainAridDunes {
     private static int sandTop(WorldGenLevel level,long seed,int x,int z) {
         if(!dune(seed,x,z))return -1;
         BlockPos.MutableBlockPos p=new BlockPos.MutableBlockPos();
-        for(int y=SkyIslandShape.MAX_Y-2;y>=SkyIslandShape.MIN_Y+8;y--) {
+        for(int y=SkyIslandShape.maxY()-2;y>=SkyIslandShape.minY()+8;y--) {
             p.set(x,y,z);
             BlockState top=level.getBlockState(p);
             if(!sand(top) || !level.getBlockState(p.above()).isAir())continue;
@@ -133,7 +133,7 @@ final class SkyTerrainAridDunes {
 
     private static boolean oasisAt(WorldGenLevel level,long seed,int x,int z,RandomSource rng) {
         int y=sandTop(level,seed,x,z);
-        if(y<SkyIslandShape.MIN_Y+12 || y>SkyIslandShape.MAX_Y-10)return false;
+        if(y<SkyIslandShape.minY()+12 || y>SkyIslandShape.maxY()-10)return false;
         // An asymmetric pool, about 15-28 blocks of water, surrounded by
         // a broader arid-grass oasis. Sample once per X/Z column, not voxel.
         boolean[][] water=new boolean[11][11];
@@ -239,7 +239,8 @@ final class SkyTerrainAridDunes {
             p.set(x+dx,groundY+1+dy,z+dz);
             if(!level.getBlockState(p).isAir())continue;
             BlockState leaves=(rng.nextInt(4)==0?Blocks.FLOWERING_AZALEA_LEAVES
-                    :Blocks.AZALEA_LEAVES).defaultBlockState().setValue(LeavesBlock.PERSISTENT,true);
+                    :Blocks.AZALEA_LEAVES).defaultBlockState().setValue(LeavesBlock.PERSISTENT,false)
+                    .setValue(LeavesBlock.DISTANCE, Math.abs(dx)+Math.abs(dz)+Math.max(0,dy-trunk+1));
             level.setBlock(p,leaves,Block.UPDATE_CLIENTS);
         }
     }

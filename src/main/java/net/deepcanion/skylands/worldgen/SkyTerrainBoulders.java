@@ -75,8 +75,8 @@ final class SkyTerrainBoulders {
                                           int chunkX, int chunkZ) {
         if (!insidePlacementBounds(x, z, chunkX, chunkZ)) return null;
         BlockPos.MutableBlockPos probe = new BlockPos.MutableBlockPos();
-        for (int y = Math.min(referenceY + 8, SkyIslandShape.MAX_Y - 2);
-                y >= Math.max(referenceY - 9, SkyIslandShape.MIN_Y + 3); y--) {
+        for (int y = Math.min(referenceY + 8, SkyIslandShape.maxY() - 2);
+                y >= Math.max(referenceY - 9, SkyIslandShape.minY() + 3); y--) {
             probe.set(x, y, z);
             if (!level.ensureCanWrite(probe) || !level.getBlockState(probe).isAir()) continue;
             BlockState soil = level.getBlockState(probe.below());
@@ -92,8 +92,8 @@ final class SkyTerrainBoulders {
                                         int chunkX, int chunkZ) {
         if (!insidePlacementBounds(x,z,chunkX,chunkZ)) return null;
         BlockPos.MutableBlockPos probe = new BlockPos.MutableBlockPos();
-        for (int y=Math.min(referenceY+7,SkyIslandShape.MAX_Y-2);
-                 y>=Math.max(referenceY-8,SkyIslandShape.MIN_Y+3);y--) {
+        for (int y=Math.min(referenceY+7,SkyIslandShape.maxY()-2);
+                 y>=Math.max(referenceY-8,SkyIslandShape.minY()+3);y--) {
             probe.set(x,y,z);
             if (!level.ensureCanWrite(probe) || !level.getBlockState(probe).isAir()) continue;
             if (level.getBlockState(probe.below()).is(
@@ -108,7 +108,7 @@ final class SkyTerrainBoulders {
                                        int chunkX, int chunkZ, Set<Long> formation) {
         if (!insidePlacementBounds(x, z, chunkX, chunkZ)) return null;
         BlockPos.MutableBlockPos probe = new BlockPos.MutableBlockPos();
-        int highest = Math.min(referenceY + 19, SkyIslandShape.MAX_Y - 2);
+        int highest = Math.min(referenceY + 19, SkyIslandShape.maxY() - 2);
         for (int y = highest; y > referenceY + 1; y--) {
             probe.set(x, y, z);
             if (!level.ensureCanWrite(probe) || !level.getBlockState(probe).isAir()) continue;
@@ -136,7 +136,7 @@ final class SkyTerrainBoulders {
                         continue;
                     if (x < chunkX - 16 || x >= chunkX + 32
                             || z < chunkZ - 16 || z >= chunkZ + 32
-                            || y < SkyIslandShape.MIN_Y || y >= level.getMaxBuildHeight()) return false;
+                            || y < SkyIslandShape.minY() || y >= level.getMaxBuildHeight()) return false;
                     pos.set(x, y, z);
                     if (!level.ensureCanWrite(pos)) return false;
                     long key = pos.asLong();

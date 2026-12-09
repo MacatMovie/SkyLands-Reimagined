@@ -11,7 +11,11 @@
     "SplitSkyLightEngineMixin",
     "SplitSkyLightDataLayerGuardMixin",
     "SplitSkyLightSectionStorageMixin",
-    "SkyRegionBiomeWhitelistMixin"
+    "SkyRegionBiomeWhitelistMixin",
+    "VerticalDimensionAccessor",
+    "VerticalLayoutModifierMixin",
+    "VerticalRegistryLoaderMixin",
+    "VerticalPackSelectionMixin"
   ],
   "injectors": {
     "defaultRequire": 1

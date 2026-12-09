@@ -41,7 +41,7 @@ final class SkyTerrainSwampVines {
     private static BlockPos underside(WorldGenLevel level,int x,int z) {
         boolean seenSwamp=false;
         int lastSurfaceY=-1;
-        for(int y=SkyIslandShape.MAX_Y-1;y>=SkyIslandShape.MIN_Y+6;y--) {
+        for(int y=SkyIslandShape.maxY()-1;y>=SkyIslandShape.minY()+6;y--) {
             BlockPos pos=new BlockPos(x,y,z);
             BlockState state=level.getBlockState(pos);
             if(state.is(ModBlocks.SWAMP_GRASS_BLOCK.get())) {
@@ -141,7 +141,7 @@ final class SkyTerrainSwampVines {
 
     private static boolean putAirOnly(WorldGenLevel level,BlockPos p,BlockState target,
                                       int chunkX,int chunkZ) {
-        if(p.getY()<=SkyIslandShape.MIN_Y || p.getY()>=level.getMaxBuildHeight()-1
+        if(p.getY()<=SkyIslandShape.minY() || p.getY()>=level.getMaxBuildHeight()-1
                 ||p.getX()<chunkX+1 || p.getX()>chunkX+14
                 ||p.getZ()<chunkZ+1 || p.getZ()>chunkZ+14 || !level.ensureCanWrite(p)
                 ||!level.getBlockState(p).isAir())return false;

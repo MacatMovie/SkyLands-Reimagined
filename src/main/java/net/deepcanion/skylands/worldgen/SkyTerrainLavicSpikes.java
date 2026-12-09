@@ -21,14 +21,14 @@ final class SkyTerrainLavicSpikes {
     static int decorate(WorldGenLevel level, long worldSeed, int chunkX, int chunkZ,
                         List<SkyIslandShape.Island> nearbyLavicIslands) {
         if (nearbyLavicIslands.isEmpty()) return 0;
-        BitSet visited = new BitSet(16 * 16 * (SkyIslandShape.MAX_Y-SkyIslandShape.MIN_Y+1));
+        BitSet visited = new BitSet(16 * 16 * (SkyIslandShape.maxY()-SkyIslandShape.minY()+1));
         ArrayList<BlockPos> exposed = new ArrayList<>();
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
         int placed = 0;
         for (SkyIslandShape.Island island : nearbyLavicIslands) {
             for (SkyLavicSpikeSites.Spike spike : SkyLavicSpikeSites.forIsland(worldSeed, island)) {
-                if (!spike.intersects(chunkX,chunkZ) || spike.maxY() < SkyIslandShape.MIN_Y
-                        || spike.minY() > SkyIslandShape.MAX_Y) continue;
+                if (!spike.intersects(chunkX,chunkZ) || spike.maxY() < SkyIslandShape.minY()
+                        || spike.minY() > SkyIslandShape.maxY()) continue;
                 SkyLavicSpikeGeometry.Profile shape = spike.shape();
                 List<SkyLavicSpikeGeometry.Vec3> path = SkyLavicSpikeGeometry.backbone(shape);
                 int last = path.size()-1;
@@ -48,11 +48,11 @@ final class SkyTerrainLavicSpikes {
                             double dz=z-(spike.z()+center.z());
                             double horiz=dx*dx+dz*dz;
                             if (horiz > (r+0.4)*(r+0.4)) continue;
-                            for (int y=Math.max(SkyIslandShape.MIN_Y,by-radius);
-                                     y<=Math.min(SkyIslandShape.MAX_Y,by+radius);y++) {
+                            for (int y=Math.max(SkyIslandShape.minY(),by-radius);
+                                     y<=Math.min(SkyIslandShape.maxY(),by+radius);y++) {
                                 double dy=y-(spike.y()+center.y());
                                 if (horiz+dy*dy>(r+0.4)*(r+0.4)) continue;
-                                int index=((y-SkyIslandShape.MIN_Y)*16+(z-chunkZ))*16+(x-chunkX);
+                                int index=((y-SkyIslandShape.minY())*16+(z-chunkZ))*16+(x-chunkX);
                                 if (visited.get(index)) continue;
                                 visited.set(index);
                                 cursor.set(x,y,z);
@@ -68,7 +68,7 @@ final class SkyTerrainLavicSpikes {
                                 if (level.setBlock(cursor,material,Block.UPDATE_CLIENTS)) {
                                     placed++;
                                     // Deferred foliage after every stone voxel has been placed.
-                                    if (y<SkyIslandShape.MAX_Y && (SkyTerrainPatterns.mix(
+                                    if (y<SkyIslandShape.maxY() && (SkyTerrainPatterns.mix(
                                             spike.seed(),x,y,z,0x31ab27L)&31L)==0L)
                                         exposed.add(cursor.immutable());
                                 }
@@ -81,7 +81,7 @@ final class SkyTerrainLavicSpikes {
         for (BlockPos base:exposed) {
             BlockPos above=base.above();
             // At chunk edges, do not touch or load a neighboring chunk.
-            if (above.getY()>SkyIslandShape.MAX_Y || !level.getBlockState(above).isAir()
+            if (above.getY()>SkyIslandShape.maxY() || !level.getBlockState(above).isAir()
                     || !level.ensureCanWrite(above)) continue;
             long h=SkyTerrainPatterns.mix(worldSeed,base.getX(),base.getY(),base.getZ(),0x6bbd18L);
             BlockState plant=SkyTerrainPatterns.unit(h)<.60

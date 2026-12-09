@@ -17,7 +17,7 @@ final class SkyTerrainStructureGuard {
     static boolean wouldIntersect(long seed, BiomeSource biomeSource, Climate.Sampler sampler,
                                   int minX, int minY, int minZ,
                                   int maxX, int maxY, int maxZ) {
-        if (maxY < 270 || minY > SkyIslandShape.MAX_Y) return false;
+        if (maxY < SkyIslandShape.minY() || minY > SkyIslandShape.maxY()) return false;
         int gx0 = Math.floorDiv(minX, SkyIslandShape.GRID) - 2;
         int gx1 = Math.floorDiv(maxX, SkyIslandShape.GRID) + 2;
         int gz0 = Math.floorDiv(minZ, SkyIslandShape.GRID) - 2;
@@ -28,7 +28,7 @@ final class SkyTerrainStructureGuard {
                 int sx = SkyIslandShape.siteX(seed, gx, gz);
                 int sz = SkyIslandShape.siteZ(seed, gx, gz);
                 String theme = SkyTerrainFeature.themeOf(biomeSource.getNoiseBiome(
-                        QuartPos.fromBlock(sx), QuartPos.fromBlock(350),
+                        QuartPos.fromBlock(sx), QuartPos.fromBlock(VerticalLayout.sampleY()),
                         QuartPos.fromBlock(sz), sampler));
                 if (theme == null) continue;
                 for (SkyIslandShape.Island island : SkyIslandShape.sites(seed, gx, gz, theme)) {

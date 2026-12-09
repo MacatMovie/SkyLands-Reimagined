@@ -42,8 +42,8 @@ public final class GliderFlight {
         float previousStamina = stamina;
         boolean previousExhaustion = data.getBoolean(EXHAUSTED);
         boolean exhausted = data.getBoolean(EXHAUSTED), previous = data.getBoolean(ACTIVE);
-        boolean staminaEnabled = GameplayConfig.STAMINA_ENABLED.get();
-        boolean active = eligible(player) && (!staminaEnabled || (!exhausted && stamina > 0.2F));
+        boolean staminaEnabled = GameplayConfig.GLIDER_ENABLED.get() && GameplayConfig.STAMINA_ENABLED.get();
+        boolean active = GameplayConfig.GLIDER_ENABLED.get() && eligible(player) && (!staminaEnabled || (!exhausted && stamina > 0.2F));
         if (!staminaEnabled) {
             stamina = 6;
             exhausted = false;

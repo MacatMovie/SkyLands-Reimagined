@@ -1,0 +1,19 @@
+{
+  "required_mods": [
+    "skylands",
+    "cold_sweat"
+  ],
+  "biomes": [
+    "skylands:floating_glaciated_islands"
+  ],
+  "min_temp": -28,
+  "max_temp": -12,
+  "units": "C",
+  "is_offset": false,
+  "neoforge:conditions": [
+    {
+      "type": "skylands:cold_sweat_trial",
+      "profile": "glaciated"
+    }
+  ]
+}

@@ -91,7 +91,7 @@ final class SkyTerrainSwampGrowth {
 
     private static int waterAt(WorldGenLevel level,int x,int z) {
         BlockPos.MutableBlockPos pos=new BlockPos.MutableBlockPos();
-        for(int y=SkyIslandShape.MAX_Y-2;y>=SkyIslandShape.MIN_Y+12;y--) {
+        for(int y=SkyIslandShape.maxY()-2;y>=SkyIslandShape.minY()+12;y--) {
             pos.set(x,y,z);
             if(!level.getBlockState(pos).is(Blocks.WATER)
                     || !level.getBlockState(pos.above()).isAir())continue;

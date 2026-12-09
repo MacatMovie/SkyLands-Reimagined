@@ -71,6 +71,11 @@
                 "type": "minecraft:uniform"
               }
             }
+          ],
+          "conditions": [
+            {
+              "condition": "skylands:glider_enabled"
+            }
           ]
         },
         {
@@ -85,6 +90,11 @@
                 "max": 1,
                 "type": "minecraft:uniform"
               }
+            }
+          ],
+          "conditions": [
+            {
+              "condition": "skylands:glider_enabled"
             }
           ]
         },
@@ -101,6 +111,11 @@
                 "type": "minecraft:uniform"
               }
             }
+          ],
+          "conditions": [
+            {
+              "condition": "skylands:glider_enabled"
+            }
           ]
         },
         {
@@ -115,6 +130,11 @@
                 "max": 1,
                 "type": "minecraft:uniform"
               }
+            }
+          ],
+          "conditions": [
+            {
+              "condition": "skylands:glider_enabled"
             }
           ]
         },
@@ -131,6 +151,11 @@
                 "type": "minecraft:uniform"
               }
             }
+          ],
+          "conditions": [
+            {
+              "condition": "skylands:glider_enabled"
+            }
           ]
         },
         {
@@ -145,6 +170,11 @@
                 "max": 1,
                 "type": "minecraft:uniform"
               }
+            }
+          ],
+          "conditions": [
+            {
+              "condition": "skylands:glider_enabled"
             }
           ]
         },
@@ -161,6 +191,11 @@
                 "type": "minecraft:uniform"
               }
             }
+          ],
+          "conditions": [
+            {
+              "condition": "skylands:glider_enabled"
+            }
           ]
         },
         {
@@ -175,6 +210,11 @@
                 "max": 1,
                 "type": "minecraft:uniform"
               }
+            }
+          ],
+          "conditions": [
+            {
+              "condition": "skylands:glider_enabled"
             }
           ]
         }

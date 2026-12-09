@@ -1,0 +1,19 @@
+{
+  "required_mods": [
+    "skylands",
+    "cold_sweat"
+  ],
+  "biomes": [
+    "skylands:floating_lavic_islands"
+  ],
+  "min_temp": 40,
+  "max_temp": 57,
+  "units": "C",
+  "is_offset": false,
+  "neoforge:conditions": [
+    {
+      "type": "skylands:cold_sweat_trial",
+      "profile": "lavic"
+    }
+  ]
+}

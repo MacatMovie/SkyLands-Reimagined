@@ -28,8 +28,8 @@ final class SkyTerrainPonds {
             int margin = radius + 2;
             int x = chunkX + margin + rng.nextInt(16 - 2 * margin);
             int z = chunkZ + margin + rng.nextInt(16 - 2 * margin);
-            int y = findSurface(level, x, z, frozen, SkyIslandShape.MAX_Y);
-            if (y < SkyIslandShape.MIN_Y + 8) continue;
+            int y = findSurface(level, x, z, frozen, SkyIslandShape.maxY());
+            if (y < SkyIslandShape.minY() + 8) continue;
             // Put the waterline just below the surrounding native grass cap.
             // The frozen version has a full ice lid and water beneath it.
             int waterY = y - 1;
@@ -43,7 +43,7 @@ final class SkyTerrainPonds {
 
     static int findSurface(WorldGenLevel level, int x, int z, boolean frozen, int top) {
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
-        for (int y = Math.min(SkyIslandShape.MAX_Y, top); y >= SkyIslandShape.MIN_Y; y--) {
+        for (int y = Math.min(SkyIslandShape.maxY(), top); y >= SkyIslandShape.minY(); y--) {
             p.set(x, y, z);
             if (isTop(level.getBlockState(p), frozen) && level.getBlockState(p.above()).isAir())
                 return y;

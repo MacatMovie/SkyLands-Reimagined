@@ -1,0 +1,19 @@
+{
+  "required_mods": [
+    "skylands",
+    "cold_sweat"
+  ],
+  "biomes": [
+    "skylands:floating_swamp_islands"
+  ],
+  "min_temp": 16,
+  "max_temp": 28,
+  "units": "C",
+  "is_offset": false,
+  "neoforge:conditions": [
+    {
+      "type": "skylands:cold_sweat_trial",
+      "profile": "always"
+    }
+  ]
+}

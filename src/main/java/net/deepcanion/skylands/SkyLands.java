@@ -80,7 +80,15 @@ public final class SkyLands {
         ModEntities.register(modBus);
         net.deepcanion.skylands.registry.ModArmorMaterials.MATERIALS.register(modBus);
         ModEffects.EFFECTS.register(modBus);
+        net.deepcanion.skylands.effect.ColdSweatNativeTrial.CONDITIONS.register(modBus);
+        net.deepcanion.skylands.glider.GliderAvailability.CONDITIONS.register(modBus);
+        net.deepcanion.skylands.glider.GliderAvailability.LOOT.register(modBus);
         ModParticles.PARTICLES.register(modBus);
+        modBus.addListener(net.deepcanion.skylands.worldgen.VerticalProfiles::registerPacks);
+        modBus.addListener(net.deepcanion.skylands.effect.ColdSweatNativePack::register);
+        modBus.addListener(net.deepcanion.skylands.worldgen.VerticalProfiles::registerRegistry);
+        NeoForge.EVENT_BUS.addListener(net.deepcanion.skylands.worldgen.VerticalLayoutWorldGuard::verify);
+        NeoForge.EVENT_BUS.addListener(net.deepcanion.skylands.worldgen.VerticalLayoutWorldGuard::stopped);
         NeoForge.EVENT_BUS.addListener(net.deepcanion.skylands.item.WarmthBrewing::register);
         NeoForge.EVENT_BUS.addListener(net.deepcanion.skylands.item.CoolingBrewing::register);
         NeoForge.EVENT_BUS.addListener(net.deepcanion.skylands.effect.GlaciatedBiomeCold::tick);
@@ -116,7 +124,10 @@ public final class SkyLands {
         NeoForge.EVENT_BUS.addListener(net.deepcanion.skylands.glider.GliderFlight::tick);
         NeoForge.EVENT_BUS.addListener(net.deepcanion.skylands.glider.GliderFlight::login);
         modBus.addListener(this::commonSetup);
+        NeoForge.EVENT_BUS.addListener(net.deepcanion.skylands.effect.ColdSweatNativeTrial::started);
+        NeoForge.EVENT_BUS.addListener(net.deepcanion.skylands.effect.ColdSweatNativeTrial::stopped);
         NeoForge.EVENT_BUS.addListener(this::serverStarted);
+        NeoForge.EVENT_BUS.addListener(net.deepcanion.skylands.lighting.ScalableLuxDiagnostics::register);
         NeoForge.EVENT_BUS.addListener(net.deepcanion.skylands.worldgen.IslandDensity::starting);
         NeoForge.EVENT_BUS.addListener(net.deepcanion.skylands.worldgen.IslandDensity::stopped);
     }
@@ -136,13 +147,28 @@ public final class SkyLands {
         event.enqueueWork(() -> {
             ContentSetup.registerFireBehavior();
         });
-        LOGGER.info("[Sky Lands: Reimagined] v0.9.5.1 common setup complete: {} blocks, {} items. Lithostitched sky biome injectors active; dimension port pending.",
+        LOGGER.info("[Sky Lands: Reimagined] v0.9.6 common setup complete: {} blocks, {} items. Lithostitched sky biome integration active.",
                 ModBlocks.BLOCKS.getEntries().size(), ModItems.ITEMS.getEntries().size());
-        LOGGER.info("[SkyLands/SplitSkyLight] v0.9.5.1 source-lifecycle safeguards and sampled diagnostics installed; check latest.log for guard/ or NULL_DATALAYER entries.");
     }
 
     private void serverStarted(ServerStartedEvent event) {
-        LOGGER.info("[Sky Lands: Reimagined] v0.9.5.1 server started.");
+        LOGGER.info("[Sky Lands: Reimagined] v0.9.6 server started.");
+        net.neoforged.fml.ModList.get().getModContainerById("scalablelux").ifPresent(mod -> {
+            String version = mod.getModInfo().getVersion().toString();
+            boolean supported = net.deepcanion.skylands.compat.ScalableLuxVersions.supported(version);
+            LOGGER.info("[SkyLands/ScalableLux] Installed {}, supported={}, native split adapter active={} (automatic). Vanilla split hooks disabled with ScalableLux.",
+                    version, supported, supported && net.deepcanion.skylands.lighting.SkyLandsSkyLight.scalableLuxTrial());
+            if (net.deepcanion.skylands.lighting.ScalableLuxDiagnostics.enabled())
+                LOGGER.info("[SkyLands/LuxDiag] Config loaded={}, splitEnabled={}, adapterActive={}, offset={}, splitY={}",
+                    net.deepcanion.skylands.config.GameplayConfig.SPEC.isLoaded(),
+                    net.deepcanion.skylands.lighting.SkyLandsSkyLight.splitMode(),
+                    net.deepcanion.skylands.lighting.SkyLandsSkyLight.scalableLuxTrial(),
+                    net.deepcanion.skylands.worldgen.VerticalLayout.offset(), net.deepcanion.skylands.worldgen.VerticalLayout.splitY());
+            if (!supported)
+                LOGGER.warn("[SkyLands/ScalableLux] Unsupported lighting engine; Sky Lands split skylight is unavailable.");
+            else if (!net.deepcanion.skylands.lighting.SkyLandsSkyLight.splitMode())
+                LOGGER.info("[SkyLands/ScalableLux] Split skylight disabled by the master setting. Existing saved lighting is not automatically rebuilt.");
+        });
         LOGGER.info("[Sky Lands] Temperature handlers: heat={}, cold={}, helmet protection={}",
                 net.deepcanion.skylands.effect.TemperatureCompatibility.heatMode(),
                 net.deepcanion.skylands.effect.TemperatureCompatibility.coldMode(),

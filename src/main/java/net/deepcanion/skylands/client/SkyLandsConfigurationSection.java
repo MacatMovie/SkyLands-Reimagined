@@ -14,6 +14,12 @@ public final class SkyLandsConfigurationSection extends ConfigurationSectionScre
     }
 
     @Override protected Element createSection(String key, UnmodifiableConfig subconfig, UnmodifiableConfig subsection) {
+        if (key.equals("xaeroMaps")) {
+            Button button = Button.builder(Component.translatable("skylands.configuration.editXaeroMaps"),
+                    ignored -> minecraft.setScreen(new XaeroMapsScreen(this))).bounds(0, 0, 150, 20).build();
+            return new Element(Component.translatable("skylands.configuration.xaeroMaps").append("..."),
+                    Component.translatable("skylands.configuration.xaeroMapsHelp"), button, false);
+        }
         if (key.equals("islandDensity")) {
             Button button = Button.builder(Component.translatable("skylands.configuration.editDensity"),
                     ignored -> minecraft.setScreen(new IslandDensityScreen(this))).bounds(0, 0, 150, 20).build();

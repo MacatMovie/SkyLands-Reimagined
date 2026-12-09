@@ -19,7 +19,7 @@ final class SkyTerrainCherryFalls {
         if(rng.nextInt(17)!=0)return 0;
         for(int attempt=0;attempt<12;attempt++) {
             int x=cx+3+rng.nextInt(10),z=cz+3+rng.nextInt(10);
-            for(int y=SkyIslandShape.MAX_Y-3;y>SkyIslandShape.MIN_Y+18;y--) {
+            for(int y=SkyIslandShape.maxY()-3;y>SkyIslandShape.minY()+18;y--) {
                 BlockPos ground=new BlockPos(x,y,z);
                 BlockState material=level.getBlockState(ground);
                 if(!material.is(ModBlocks.CHERRY_GRASS_BLOCK.get())

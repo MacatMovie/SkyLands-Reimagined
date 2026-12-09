@@ -173,7 +173,8 @@ public final class ModCreativeTabs {
             () -> CreativeModeTab.builder().title(Component.translatable("item_group.skylands.sky_lands_items"))
                     .icon(() -> ModItems.CELESTIUM.get().getDefaultInstance())
                     .displayItems((parameters, output) -> ModItems.ITEMS.getEntries().stream()
-                            .filter(i -> !(i.get() instanceof BlockItem) && !HIDDEN_UNFINISHED_ITEMS.contains(i.getId().getPath()))
+                            .filter(i -> !(i.get() instanceof BlockItem) && !HIDDEN_UNFINISHED_ITEMS.contains(i.getId().getPath())
+                                    && (net.deepcanion.skylands.glider.GliderAvailability.enabled() || !net.deepcanion.skylands.glider.GliderAvailability.isGlider(i.getId().getPath())))
                             .sorted(ITEM_ORDER).forEach(i -> output.accept(i.get()))).build());
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> FLOATY_STUFF = TABS.register("floaty_stuff",
             () -> CreativeModeTab.builder().title(Component.translatable("item_group.skylands.floaty_stuff"))

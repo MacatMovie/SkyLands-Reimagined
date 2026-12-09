@@ -1,55 +1,214 @@
 {
   "variants": {
-    "face=floor,facing=north": {
+    "face=floor,facing=north,segment=single": {
       "model": "skylands:block/inky_celestium_spike"
     },
-    "face=floor,facing=east": {
+    "face=floor,facing=north,segment=base": {
+      "model": "skylands:block/inky_celestium_spike_base"
+    },
+    "face=floor,facing=north,segment=middle": {
+      "model": "skylands:block/inky_celestium_spike_middle"
+    },
+    "face=floor,facing=north,segment=tip": {
+      "model": "skylands:block/inky_celestium_spike_tip"
+    },
+    "face=floor,facing=east,segment=single": {
       "model": "skylands:block/inky_celestium_spike",
       "y": 90
     },
-    "face=floor,facing=south": {
+    "face=floor,facing=east,segment=base": {
+      "model": "skylands:block/inky_celestium_spike_base",
+      "y": 90
+    },
+    "face=floor,facing=east,segment=middle": {
+      "model": "skylands:block/inky_celestium_spike_middle",
+      "y": 90
+    },
+    "face=floor,facing=east,segment=tip": {
+      "model": "skylands:block/inky_celestium_spike_tip",
+      "y": 90
+    },
+    "face=floor,facing=south,segment=single": {
       "model": "skylands:block/inky_celestium_spike",
       "y": 180
     },
-    "face=floor,facing=west": {
+    "face=floor,facing=south,segment=base": {
+      "model": "skylands:block/inky_celestium_spike_base",
+      "y": 180
+    },
+    "face=floor,facing=south,segment=middle": {
+      "model": "skylands:block/inky_celestium_spike_middle",
+      "y": 180
+    },
+    "face=floor,facing=south,segment=tip": {
+      "model": "skylands:block/inky_celestium_spike_tip",
+      "y": 180
+    },
+    "face=floor,facing=west,segment=single": {
       "model": "skylands:block/inky_celestium_spike",
       "y": 270
     },
-    "face=wall,facing=north": {
+    "face=floor,facing=west,segment=base": {
+      "model": "skylands:block/inky_celestium_spike_base",
+      "y": 270
+    },
+    "face=floor,facing=west,segment=middle": {
+      "model": "skylands:block/inky_celestium_spike_middle",
+      "y": 270
+    },
+    "face=floor,facing=west,segment=tip": {
+      "model": "skylands:block/inky_celestium_spike_tip",
+      "y": 270
+    },
+    "face=wall,facing=north,segment=single": {
       "model": "skylands:block/inky_celestium_spike",
       "x": 90
     },
-    "face=wall,facing=east": {
+    "face=wall,facing=north,segment=base": {
+      "model": "skylands:block/inky_celestium_spike_base",
+      "x": 90
+    },
+    "face=wall,facing=north,segment=middle": {
+      "model": "skylands:block/inky_celestium_spike_middle",
+      "x": 90
+    },
+    "face=wall,facing=north,segment=tip": {
+      "model": "skylands:block/inky_celestium_spike_tip",
+      "x": 90
+    },
+    "face=wall,facing=east,segment=single": {
       "model": "skylands:block/inky_celestium_spike",
       "x": 90,
       "y": 90
     },
-    "face=wall,facing=south": {
+    "face=wall,facing=east,segment=base": {
+      "model": "skylands:block/inky_celestium_spike_base",
+      "x": 90,
+      "y": 90
+    },
+    "face=wall,facing=east,segment=middle": {
+      "model": "skylands:block/inky_celestium_spike_middle",
+      "x": 90,
+      "y": 90
+    },
+    "face=wall,facing=east,segment=tip": {
+      "model": "skylands:block/inky_celestium_spike_tip",
+      "x": 90,
+      "y": 90
+    },
+    "face=wall,facing=south,segment=single": {
       "model": "skylands:block/inky_celestium_spike",
       "x": 90,
       "y": 180
     },
-    "face=wall,facing=west": {
+    "face=wall,facing=south,segment=base": {
+      "model": "skylands:block/inky_celestium_spike_base",
+      "x": 90,
+      "y": 180
+    },
+    "face=wall,facing=south,segment=middle": {
+      "model": "skylands:block/inky_celestium_spike_middle",
+      "x": 90,
+      "y": 180
+    },
+    "face=wall,facing=south,segment=tip": {
+      "model": "skylands:block/inky_celestium_spike_tip",
+      "x": 90,
+      "y": 180
+    },
+    "face=wall,facing=west,segment=single": {
       "model": "skylands:block/inky_celestium_spike",
       "x": 90,
       "y": 270
     },
-    "face=ceiling,facing=north": {
+    "face=wall,facing=west,segment=base": {
+      "model": "skylands:block/inky_celestium_spike_base",
+      "x": 90,
+      "y": 270
+    },
+    "face=wall,facing=west,segment=middle": {
+      "model": "skylands:block/inky_celestium_spike_middle",
+      "x": 90,
+      "y": 270
+    },
+    "face=wall,facing=west,segment=tip": {
+      "model": "skylands:block/inky_celestium_spike_tip",
+      "x": 90,
+      "y": 270
+    },
+    "face=ceiling,facing=north,segment=single": {
       "model": "skylands:block/inky_celestium_spike",
       "x": 180,
       "y": 180
     },
-    "face=ceiling,facing=east": {
+    "face=ceiling,facing=north,segment=base": {
+      "model": "skylands:block/inky_celestium_spike_base",
+      "x": 180,
+      "y": 180
+    },
+    "face=ceiling,facing=north,segment=middle": {
+      "model": "skylands:block/inky_celestium_spike_middle",
+      "x": 180,
+      "y": 180
+    },
+    "face=ceiling,facing=north,segment=tip": {
+      "model": "skylands:block/inky_celestium_spike_tip",
+      "x": 180,
+      "y": 180
+    },
+    "face=ceiling,facing=east,segment=single": {
       "model": "skylands:block/inky_celestium_spike",
       "x": 180,
       "y": 270
     },
-    "face=ceiling,facing=south": {
+    "face=ceiling,facing=east,segment=base": {
+      "model": "skylands:block/inky_celestium_spike_base",
+      "x": 180,
+      "y": 270
+    },
+    "face=ceiling,facing=east,segment=middle": {
+      "model": "skylands:block/inky_celestium_spike_middle",
+      "x": 180,
+      "y": 270
+    },
+    "face=ceiling,facing=east,segment=tip": {
+      "model": "skylands:block/inky_celestium_spike_tip",
+      "x": 180,
+      "y": 270
+    },
+    "face=ceiling,facing=south,segment=single": {
       "model": "skylands:block/inky_celestium_spike",
       "x": 180
     },
-    "face=ceiling,facing=west": {
+    "face=ceiling,facing=south,segment=base": {
+      "model": "skylands:block/inky_celestium_spike_base",
+      "x": 180
+    },
+    "face=ceiling,facing=south,segment=middle": {
+      "model": "skylands:block/inky_celestium_spike_middle",
+      "x": 180
+    },
+    "face=ceiling,facing=south,segment=tip": {
+      "model": "skylands:block/inky_celestium_spike_tip",
+      "x": 180
+    },
+    "face=ceiling,facing=west,segment=single": {
       "model": "skylands:block/inky_celestium_spike",
+      "x": 180,
+      "y": 90
+    },
+    "face=ceiling,facing=west,segment=base": {
+      "model": "skylands:block/inky_celestium_spike_base",
+      "x": 180,
+      "y": 90
+    },
+    "face=ceiling,facing=west,segment=middle": {
+      "model": "skylands:block/inky_celestium_spike_middle",
+      "x": 180,
+      "y": 90
+    },
+    "face=ceiling,facing=west,segment=tip": {
+      "model": "skylands:block/inky_celestium_spike_tip",
       "x": 180,
       "y": 90
     }

@@ -20,5 +20,10 @@
   "result": {
     "count": 2,
     "id": "skylands:lightly_weathered_cut_copper_stairs_glider_design"
-  }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "skylands:glider_enabled"
+    }
+  ]
 }

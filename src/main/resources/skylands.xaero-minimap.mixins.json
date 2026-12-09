@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "net.deepcanion.skylands.mixin.xaero",
+  "plugin": "net.deepcanion.skylands.compat.XaeroMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "XaeroMinimapWriterMixin",
+    "XaeroMinimapSupportMixin",
+    "XaeroMinimapProcessorMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

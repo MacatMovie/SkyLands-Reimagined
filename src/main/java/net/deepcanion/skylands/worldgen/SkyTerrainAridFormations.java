@@ -24,8 +24,8 @@ final class SkyTerrainAridFormations {
                         double warp=SkyAridTerracottaPalette.warp(seed,x,z);
                         double broad=form.kind()==SkyAridRockFormationSites.ARCH
                                 ? SkyTerrainPatterns.noise2(seed,x,z,21,0x4a719fL) : 0.0;
-                        for(int y=Math.max(form.minY(),SkyIslandShape.MIN_Y);
-                                y<=Math.min(form.maxY(),SkyIslandShape.MAX_Y);y++) {
+                        for(int y=Math.max(form.minY(),SkyIslandShape.minY());
+                                y<=Math.min(form.maxY(),SkyIslandShape.maxY());y++) {
                             if(!form.solid(x,y,z))continue;
                             pos.set(x,y,z);
                             if(!level.ensureCanWrite(pos))continue;

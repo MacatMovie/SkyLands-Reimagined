@@ -72,7 +72,7 @@ final class SkyGlacialCrystalSites {
             }
             // Conservative 27-block vertical envelope leaves room for angled
             // arms on walls and undersides without cutting off their tips.
-            if(!foundBoundary || ay<SkyIslandShape.MIN_Y+27 || ay>SkyIslandShape.MAX_Y-27)continue;
+            if(!foundBoundary || ay<SkyIslandShape.minY()+27 || ay>SkyIslandShape.maxY()-27)continue;
             var district=SkyTerrainSubregions.glaciated(seed,ax,az);
             // Crystal-glacier district is the main home. Frozen plains get
             // occasional clusters; trees/forest only very rare surprises.
@@ -168,7 +168,7 @@ final class SkyGlacialCrystalSites {
             int bottom=6+rng.nextInt(8); // asymmetric 6-13 block lower point
             int hover=4+rng.nextInt(19); // actual bottom 4-22 above the rock
             int y=surface+hover+bottom;
-            if(y+top+2>=SkyIslandShape.MAX_Y || y-bottom-2<=SkyIslandShape.MIN_Y)continue;
+            if(y+top+2>=SkyIslandShape.maxY() || y-bottom-2<=SkyIslandShape.minY())continue;
             boolean crowded=false;
             for(Crystal c:grounded) {
                 if((long)(c.x()-x)*(c.x()-x)+(long)(c.z()-z)*(c.z()-z)<16L*16L) {
@@ -219,10 +219,10 @@ final class SkyGlacialCrystalSites {
             SkyIslandShape.LakeSample lake=column.lake();
             if(lake!=null && lake.active() && lake.water())continue;
             int y=-1;
-            for(int cy=island.maxY();cy>=Math.max(island.minY(),SkyIslandShape.MIN_Y);cy--) {
+            for(int cy=island.maxY();cy>=Math.max(island.minY(),SkyIslandShape.minY());cy--) {
                 if(column.solid(cy)) {y=cy+1;break;}
             }
-            if(y<0 || y+30>=SkyIslandShape.MAX_Y)continue;
+            if(y<0 || y+30>=SkyIslandShape.maxY())continue;
             int size=2+rng.nextInt(3);
             int height=13+rng.nextInt(14);
             boolean arch=rng.nextInt(9)==0 && radius>35;

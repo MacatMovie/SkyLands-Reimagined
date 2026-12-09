@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "net.deepcanion.skylands.mixin.scalablelux",
+  "plugin": "net.deepcanion.skylands.compat.ScalableLuxMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "ScalableLuxQueueMixin",
+    "ScalableLuxSkyEngineMixin",
+    "ScalableLuxSkyReadMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -9,7 +9,7 @@ import java.util.Map;
 public final class SkyIslandBridgeGeometry {
     private SkyIslandBridgeGeometry() { }
     public record Point(int x,int y,int z) { }
-    private record SiteKey(long seed,int gx,int gz,String theme) { }
+    private record SiteKey(long seed,int gx,int gz,String theme,int offset) { }
     // Worldgen revisits the same site from many chunks. A small per-thread
     // bounded cache prevents rebuilding hundreds of geometry candidates for
     // every 16x16 chunk. Keys include seed and theme; no Level is retained.
@@ -69,7 +69,7 @@ public final class SkyIslandBridgeGeometry {
     }
 
     public static List<Path> paths(long seed,int gx,int gz,String theme) {
-        SiteKey key=new SiteKey(seed,gx,gz,theme);
+        SiteKey key=new SiteKey(seed,gx,gz,theme,VerticalLayout.offset());
         var recent=RECENT.get();
         List<Path> cached=recent.get(key);
         if(cached!=null)return cached;
@@ -153,7 +153,7 @@ public final class SkyIslandBridgeGeometry {
                 for(int drop:new int[]{16,23,31,9,39,46}) {
                     for(int offset=-3;offset<=3;offset++) {
                         int y=centreY-drop+offset;
-                        if(y<SkyIslandShape.MIN_Y+6||y>SkyIslandShape.MAX_Y-3)continue;
+                        if(y<SkyIslandShape.minY()+6||y>SkyIslandShape.maxY()-3)continue;
                         if(c.solid(y)&&!c.solid(y-1)&&c.solid(y+2))return new Point(x,y-1,z);
                     }
                 }
@@ -163,7 +163,7 @@ public final class SkyIslandBridgeGeometry {
                 for(int drop:new int[]{9,15,23,4,30,38}) {
                     for(int offset=-2;offset<=2;offset++) {
                         int y=centreY-drop+offset;
-                        if(y<SkyIslandShape.MIN_Y+6||y>SkyIslandShape.MAX_Y-3)continue;
+                        if(y<SkyIslandShape.minY()+6||y>SkyIslandShape.maxY()-3)continue;
                         if(c.solid(y)&&c.solid(y+2)
                                 &&!island.solid(x+ox,y,z+oz))return new Point(x+ox,y,z+oz);
                     }
@@ -186,7 +186,7 @@ public final class SkyIslandBridgeGeometry {
         double sway=2+6*unit(key>>>29),phase=unit(key>>>38)*Math.PI*2;
         boolean thick=unit(key>>>9)>.79; // about 1/5 are thicker variants
         Path path=new Path(start,end,sag,sway,phase,thick,key);
-        if(path.y(.5)<SkyIslandShape.MIN_Y+8)return null;
+        if(path.y(.5)<SkyIslandShape.minY()+8)return null;
         // Check the WHOLE curve, not just its midpoint. Reject arcs which
         // double back through solid sky terrain or have no actual air gap.
         int clear=0;

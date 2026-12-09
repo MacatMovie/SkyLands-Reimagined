@@ -26,5 +26,10 @@
   "result": {
     "count": 1,
     "id": "skylands:glider"
-  }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "skylands:glider_enabled"
+    }
+  ]
 }

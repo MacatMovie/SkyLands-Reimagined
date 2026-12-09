@@ -19,7 +19,7 @@ final class SkyTerrainAridMegaArches {
                     && Math.min(a.z,b.z)-16<=cz+15 && Math.max(a.z,b.z)+16>=cz;
         }
     }
-    private record Key(long seed,int gx,int gz) { }
+    private record Key(long seed,int gx,int gz,int offset) { }
     private static final ThreadLocal<LinkedHashMap<Key,List<Arch>>> CACHE =
             ThreadLocal.withInitial(() -> new LinkedHashMap<>(100,.75f,true) {
                 @Override protected boolean removeEldestEntry(Map.Entry<Key,List<Arch>> e) {
@@ -29,7 +29,7 @@ final class SkyTerrainAridMegaArches {
     private SkyTerrainAridMegaArches() { }
 
     static List<Arch> fromSite(long seed,int gx,int gz,List<SkyIslandShape.Island> islands) {
-        Key key=new Key(seed,gx,gz);
+        Key key=new Key(seed,gx,gz,VerticalLayout.offset());
         var cache=CACHE.get();
         var old=cache.get(key);
         if(old!=null)return old;
@@ -62,7 +62,7 @@ final class SkyTerrainAridMegaArches {
             if(span<28 || span>100)continue;
             int rise=18+(int)(SkyTerrainPatterns.unit(
                     SkyTerrainPatterns.mix(roll,i,0,0,0x4a719cL))*16);
-            if(Math.max(ay,by)+rise+5>SkyIslandShape.MAX_Y)continue;
+            if(Math.max(ay,by)+rise+5>SkyIslandShape.maxY())continue;
             // Reject if the span passes through an unrelated island mass.
             boolean obstructed=false;
             for(int t=2;t<=8;t++) {
@@ -83,7 +83,7 @@ final class SkyTerrainAridMegaArches {
     private static int surface(SkyIslandShape.Island island,int x,int z) {
         if(!island.touches(x,z))return -1;
         var column=island.column(x,z);
-        for(int y=Math.min(SkyIslandShape.MAX_Y-3,island.maxY());y>=island.centerY()-12;y--)
+        for(int y=Math.min(SkyIslandShape.maxY()-3,island.maxY());y>=island.centerY()-12;y--)
             if(column.solid(y) && column.solid(y-2))return y;
         return -1;
     }
@@ -166,8 +166,8 @@ final class SkyTerrainAridMegaArches {
                                 +1.9*(SkyTerrainPatterns.noise2(seed,xx,zz,14,0x4a71b4L)-.5);
                         double broad=SkyTerrainPatterns.noise2(seed,xx,zz,21,0x4a719fL);
                         double warp=SkyAridTerracottaPalette.warp(seed,xx,zz);
-                        int bottom=Math.max(SkyIslandShape.MIN_Y,(int)Math.floor(underside));
-                        int top=Math.min(SkyIslandShape.MAX_Y,(int)Math.floor(topFace));
+                        int bottom=Math.max(SkyIslandShape.minY(),(int)Math.floor(underside));
+                        int top=Math.min(SkyIslandShape.maxY(),(int)Math.floor(topFace));
                         for(int yy=bottom;yy<=top;yy++) {
                             if(yy+0.5<underside)continue;
                             p.set(xx,yy,zz);

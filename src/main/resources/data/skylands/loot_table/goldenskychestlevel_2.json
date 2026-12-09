@@ -130,6 +130,11 @@
                 "max": 1
               }
             }
+          ],
+          "conditions": [
+            {
+              "condition": "skylands:glider_enabled"
+            }
           ]
         }
       ]

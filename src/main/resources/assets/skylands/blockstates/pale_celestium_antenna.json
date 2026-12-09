@@ -1,55 +1,426 @@
 {
   "variants": {
-    "face=floor,facing=north": {
+    "face=floor,facing=north,base_connected=false,tip_connected=false,base_antenna=false": {
+      "model": "skylands:block/pale_celestium_antenna_float"
+    },
+    "face=floor,facing=north,base_connected=false,tip_connected=false,base_antenna=true": {
+      "model": "skylands:block/pale_celestium_antenna_float"
+    },
+    "face=floor,facing=north,base_connected=false,tip_connected=true,base_antenna=false": {
+      "model": "skylands:block/pale_celestium_antenna_float_tip",
+      "x": 180
+    },
+    "face=floor,facing=north,base_connected=false,tip_connected=true,base_antenna=true": {
+      "model": "skylands:block/pale_celestium_antenna_float_tip",
+      "x": 180
+    },
+    "face=floor,facing=north,base_connected=true,tip_connected=false,base_antenna=false": {
       "model": "skylands:block/pale_celestium_antenna"
     },
-    "face=floor,facing=east": {
+    "face=floor,facing=north,base_connected=true,tip_connected=false,base_antenna=true": {
+      "model": "skylands:block/pale_celestium_antenna_float_tip"
+    },
+    "face=floor,facing=north,base_connected=true,tip_connected=true,base_antenna=false": {
+      "model": "skylands:block/pale_celestium_antenna_base"
+    },
+    "face=floor,facing=north,base_connected=true,tip_connected=true,base_antenna=true": {
+      "model": "skylands:block/pale_celestium_antenna_base_tip"
+    },
+    "face=floor,facing=east,base_connected=false,tip_connected=false,base_antenna=false": {
+      "model": "skylands:block/pale_celestium_antenna_float",
+      "y": 90
+    },
+    "face=floor,facing=east,base_connected=false,tip_connected=false,base_antenna=true": {
+      "model": "skylands:block/pale_celestium_antenna_float",
+      "y": 90
+    },
+    "face=floor,facing=east,base_connected=false,tip_connected=true,base_antenna=false": {
+      "model": "skylands:block/pale_celestium_antenna_float_tip",
+      "x": 180,
+      "y": 90
+    },
+    "face=floor,facing=east,base_connected=false,tip_connected=true,base_antenna=true": {
+      "model": "skylands:block/pale_celestium_antenna_float_tip",
+      "x": 180,
+      "y": 90
+    },
+    "face=floor,facing=east,base_connected=true,tip_connected=false,base_antenna=false": {
       "model": "skylands:block/pale_celestium_antenna",
       "y": 90
     },
-    "face=floor,facing=south": {
+    "face=floor,facing=east,base_connected=true,tip_connected=false,base_antenna=true": {
+      "model": "skylands:block/pale_celestium_antenna_float_tip",
+      "y": 90
+    },
+    "face=floor,facing=east,base_connected=true,tip_connected=true,base_antenna=false": {
+      "model": "skylands:block/pale_celestium_antenna_base",
+      "y": 90
+    },
+    "face=floor,facing=east,base_connected=true,tip_connected=true,base_antenna=true": {
+      "model": "skylands:block/pale_celestium_antenna_base_tip",
+      "y": 90
+    },
+    "face=floor,facing=south,base_connected=false,tip_connected=false,base_antenna=false": {
+      "model": "skylands:block/pale_celestium_antenna_float",
+      "y": 180
+    },
+    "face=floor,facing=south,base_connected=false,tip_connected=false,base_antenna=true": {
+      "model": "skylands:block/pale_celestium_antenna_float",
+      "y": 180
+    },
+    "face=floor,facing=south,base_connected=false,tip_connected=true,base_antenna=false": {
+      "model": "skylands:block/pale_celestium_antenna_float_tip",
+      "x": 180,
+      "y": 180
+    },
+    "face=floor,facing=south,base_connected=false,tip_connected=true,base_antenna=true": {
+      "model": "skylands:block/pale_celestium_antenna_float_tip",
+      "x": 180,
+      "y": 180
+    },
+    "face=floor,facing=south,base_connected=true,tip_connected=false,base_antenna=false": {
       "model": "skylands:block/pale_celestium_antenna",
       "y": 180
     },
-    "face=floor,facing=west": {
+    "face=floor,facing=south,base_connected=true,tip_connected=false,base_antenna=true": {
+      "model": "skylands:block/pale_celestium_antenna_float_tip",
+      "y": 180
+    },
+    "face=floor,facing=south,base_connected=true,tip_connected=true,base_antenna=false": {
+      "model": "skylands:block/pale_celestium_antenna_base",
+      "y": 180
+    },
+    "face=floor,facing=south,base_connected=true,tip_connected=true,base_antenna=true": {
+      "model": "skylands:block/pale_celestium_antenna_base_tip",
+      "y": 180
+    },
+    "face=floor,facing=west,base_connected=false,tip_connected=false,base_antenna=false": {
+      "model": "skylands:block/pale_celestium_antenna_float",
+      "y": 270
+    },
+    "face=floor,facing=west,base_connected=false,tip_connected=false,base_antenna=true": {
+      "model": "skylands:block/pale_celestium_antenna_float",
+      "y": 270
+    },
+    "face=floor,facing=west,base_connected=false,tip_connected=true,base_antenna=false": {
+      "model": "skylands:block/pale_celestium_antenna_float_tip",
+      "x": 180,
+      "y": 270
+    },
+    "face=floor,facing=west,base_connected=false,tip_connected=true,base_antenna=true": {
+      "model": "skylands:block/pale_celestium_antenna_float_tip",
+      "x": 180,
+      "y": 270
+    },
+    "face=floor,facing=west,base_connected=true,tip_connected=false,base_antenna=false": {
       "model": "skylands:block/pale_celestium_antenna",
       "y": 270
     },
-    "face=wall,facing=north": {
+    "face=floor,facing=west,base_connected=true,tip_connected=false,base_antenna=true": {
+      "model": "skylands:block/pale_celestium_antenna_float_tip",
+      "y": 270
+    },
+    "face=floor,facing=west,base_connected=true,tip_connected=true,base_antenna=false": {
+      "model": "skylands:block/pale_celestium_antenna_base",
+      "y": 270
+    },
+    "face=floor,facing=west,base_connected=true,tip_connected=true,base_antenna=true": {
+      "model": "skylands:block/pale_celestium_antenna_base_tip",
+      "y": 270
+    },
+    "face=wall,facing=north,base_connected=false,tip_connected=false,base_antenna=false": {
+      "model": "skylands:block/pale_celestium_antenna_float",
+      "x": 90
+    },
+    "face=wall,facing=north,base_connected=false,tip_connected=false,base_antenna=true": {
+      "model": "skylands:block/pale_celestium_antenna_float",
+      "x": 90
+    },
+    "face=wall,facing=north,base_connected=false,tip_connected=true,base_antenna=false": {
+      "model": "skylands:block/pale_celestium_antenna_float_tip",
+      "x": 270
+    },
+    "face=wall,facing=north,base_connected=false,tip_connected=true,base_antenna=true": {
+      "model": "skylands:block/pale_celestium_antenna_float_tip",
+      "x": 270
+    },
+    "face=wall,facing=north,base_connected=true,tip_connected=false,base_antenna=false": {
       "model": "skylands:block/pale_celestium_antenna",
       "x": 90
     },
-    "face=wall,facing=east": {
+    "face=wall,facing=north,base_connected=true,tip_connected=false,base_antenna=true": {
+      "model": "skylands:block/pale_celestium_antenna_float_tip",
+      "x": 90
+    },
+    "face=wall,facing=north,base_connected=true,tip_connected=true,base_antenna=false": {
+      "model": "skylands:block/pale_celestium_antenna_base",
+      "x": 90
+    },
+    "face=wall,facing=north,base_connected=true,tip_connected=true,base_antenna=true": {
+      "model": "skylands:block/pale_celestium_antenna_base_tip",
+      "x": 90
+    },
+    "face=wall,facing=east,base_connected=false,tip_connected=false,base_antenna=false": {
+      "model": "skylands:block/pale_celestium_antenna_float",
+      "x": 90,
+      "y": 90
+    },
+    "face=wall,facing=east,base_connected=false,tip_connected=false,base_antenna=true": {
+      "model": "skylands:block/pale_celestium_antenna_float",
+      "x": 90,
+      "y": 90
+    },
+    "face=wall,facing=east,base_connected=false,tip_connected=true,base_antenna=false": {
+      "model": "skylands:block/pale_celestium_antenna_float_tip",
+      "x": 270,
+      "y": 90
+    },
+    "face=wall,facing=east,base_connected=false,tip_connected=true,base_antenna=true": {
+      "model": "skylands:block/pale_celestium_antenna_float_tip",
+      "x": 270,
+      "y": 90
+    },
+    "face=wall,facing=east,base_connected=true,tip_connected=false,base_antenna=false": {
       "model": "skylands:block/pale_celestium_antenna",
       "x": 90,
       "y": 90
     },
-    "face=wall,facing=south": {
+    "face=wall,facing=east,base_connected=true,tip_connected=false,base_antenna=true": {
+      "model": "skylands:block/pale_celestium_antenna_float_tip",
+      "x": 90,
+      "y": 90
+    },
+    "face=wall,facing=east,base_connected=true,tip_connected=true,base_antenna=false": {
+      "model": "skylands:block/pale_celestium_antenna_base",
+      "x": 90,
+      "y": 90
+    },
+    "face=wall,facing=east,base_connected=true,tip_connected=true,base_antenna=true": {
+      "model": "skylands:block/pale_celestium_antenna_base_tip",
+      "x": 90,
+      "y": 90
+    },
+    "face=wall,facing=south,base_connected=false,tip_connected=false,base_antenna=false": {
+      "model": "skylands:block/pale_celestium_antenna_float",
+      "x": 90,
+      "y": 180
+    },
+    "face=wall,facing=south,base_connected=false,tip_connected=false,base_antenna=true": {
+      "model": "skylands:block/pale_celestium_antenna_float",
+      "x": 90,
+      "y": 180
+    },
+    "face=wall,facing=south,base_connected=false,tip_connected=true,base_antenna=false": {
+      "model": "skylands:block/pale_celestium_antenna_float_tip",
+      "x": 270,
+      "y": 180
+    },
+    "face=wall,facing=south,base_connected=false,tip_connected=true,base_antenna=true": {
+      "model": "skylands:block/pale_celestium_antenna_float_tip",
+      "x": 270,
+      "y": 180
+    },
+    "face=wall,facing=south,base_connected=true,tip_connected=false,base_antenna=false": {
       "model": "skylands:block/pale_celestium_antenna",
       "x": 90,
       "y": 180
     },
-    "face=wall,facing=west": {
+    "face=wall,facing=south,base_connected=true,tip_connected=false,base_antenna=true": {
+      "model": "skylands:block/pale_celestium_antenna_float_tip",
+      "x": 90,
+      "y": 180
+    },
+    "face=wall,facing=south,base_connected=true,tip_connected=true,base_antenna=false": {
+      "model": "skylands:block/pale_celestium_antenna_base",
+      "x": 90,
+      "y": 180
+    },
+    "face=wall,facing=south,base_connected=true,tip_connected=true,base_antenna=true": {
+      "model": "skylands:block/pale_celestium_antenna_base_tip",
+      "x": 90,
+      "y": 180
+    },
+    "face=wall,facing=west,base_connected=false,tip_connected=false,base_antenna=false": {
+      "model": "skylands:block/pale_celestium_antenna_float",
+      "x": 90,
+      "y": 270
+    },
+    "face=wall,facing=west,base_connected=false,tip_connected=false,base_antenna=true": {
+      "model": "skylands:block/pale_celestium_antenna_float",
+      "x": 90,
+      "y": 270
+    },
+    "face=wall,facing=west,base_connected=false,tip_connected=true,base_antenna=false": {
+      "model": "skylands:block/pale_celestium_antenna_float_tip",
+      "x": 270,
+      "y": 270
+    },
+    "face=wall,facing=west,base_connected=false,tip_connected=true,base_antenna=true": {
+      "model": "skylands:block/pale_celestium_antenna_float_tip",
+      "x": 270,
+      "y": 270
+    },
+    "face=wall,facing=west,base_connected=true,tip_connected=false,base_antenna=false": {
       "model": "skylands:block/pale_celestium_antenna",
       "x": 90,
       "y": 270
     },
-    "face=ceiling,facing=north": {
+    "face=wall,facing=west,base_connected=true,tip_connected=false,base_antenna=true": {
+      "model": "skylands:block/pale_celestium_antenna_float_tip",
+      "x": 90,
+      "y": 270
+    },
+    "face=wall,facing=west,base_connected=true,tip_connected=true,base_antenna=false": {
+      "model": "skylands:block/pale_celestium_antenna_base",
+      "x": 90,
+      "y": 270
+    },
+    "face=wall,facing=west,base_connected=true,tip_connected=true,base_antenna=true": {
+      "model": "skylands:block/pale_celestium_antenna_base_tip",
+      "x": 90,
+      "y": 270
+    },
+    "face=ceiling,facing=north,base_connected=false,tip_connected=false,base_antenna=false": {
+      "model": "skylands:block/pale_celestium_antenna_float",
+      "x": 180,
+      "y": 180
+    },
+    "face=ceiling,facing=north,base_connected=false,tip_connected=false,base_antenna=true": {
+      "model": "skylands:block/pale_celestium_antenna_float",
+      "x": 180,
+      "y": 180
+    },
+    "face=ceiling,facing=north,base_connected=false,tip_connected=true,base_antenna=false": {
+      "model": "skylands:block/pale_celestium_antenna_float_tip",
+      "y": 180
+    },
+    "face=ceiling,facing=north,base_connected=false,tip_connected=true,base_antenna=true": {
+      "model": "skylands:block/pale_celestium_antenna_float_tip",
+      "y": 180
+    },
+    "face=ceiling,facing=north,base_connected=true,tip_connected=false,base_antenna=false": {
       "model": "skylands:block/pale_celestium_antenna",
       "x": 180,
       "y": 180
     },
-    "face=ceiling,facing=east": {
+    "face=ceiling,facing=north,base_connected=true,tip_connected=false,base_antenna=true": {
+      "model": "skylands:block/pale_celestium_antenna_float_tip",
+      "x": 180,
+      "y": 180
+    },
+    "face=ceiling,facing=north,base_connected=true,tip_connected=true,base_antenna=false": {
+      "model": "skylands:block/pale_celestium_antenna_base",
+      "x": 180,
+      "y": 180
+    },
+    "face=ceiling,facing=north,base_connected=true,tip_connected=true,base_antenna=true": {
+      "model": "skylands:block/pale_celestium_antenna_base_tip",
+      "x": 180,
+      "y": 180
+    },
+    "face=ceiling,facing=east,base_connected=false,tip_connected=false,base_antenna=false": {
+      "model": "skylands:block/pale_celestium_antenna_float",
+      "x": 180,
+      "y": 270
+    },
+    "face=ceiling,facing=east,base_connected=false,tip_connected=false,base_antenna=true": {
+      "model": "skylands:block/pale_celestium_antenna_float",
+      "x": 180,
+      "y": 270
+    },
+    "face=ceiling,facing=east,base_connected=false,tip_connected=true,base_antenna=false": {
+      "model": "skylands:block/pale_celestium_antenna_float_tip",
+      "y": 270
+    },
+    "face=ceiling,facing=east,base_connected=false,tip_connected=true,base_antenna=true": {
+      "model": "skylands:block/pale_celestium_antenna_float_tip",
+      "y": 270
+    },
+    "face=ceiling,facing=east,base_connected=true,tip_connected=false,base_antenna=false": {
       "model": "skylands:block/pale_celestium_antenna",
       "x": 180,
       "y": 270
     },
-    "face=ceiling,facing=south": {
+    "face=ceiling,facing=east,base_connected=true,tip_connected=false,base_antenna=true": {
+      "model": "skylands:block/pale_celestium_antenna_float_tip",
+      "x": 180,
+      "y": 270
+    },
+    "face=ceiling,facing=east,base_connected=true,tip_connected=true,base_antenna=false": {
+      "model": "skylands:block/pale_celestium_antenna_base",
+      "x": 180,
+      "y": 270
+    },
+    "face=ceiling,facing=east,base_connected=true,tip_connected=true,base_antenna=true": {
+      "model": "skylands:block/pale_celestium_antenna_base_tip",
+      "x": 180,
+      "y": 270
+    },
+    "face=ceiling,facing=south,base_connected=false,tip_connected=false,base_antenna=false": {
+      "model": "skylands:block/pale_celestium_antenna_float",
+      "x": 180
+    },
+    "face=ceiling,facing=south,base_connected=false,tip_connected=false,base_antenna=true": {
+      "model": "skylands:block/pale_celestium_antenna_float",
+      "x": 180
+    },
+    "face=ceiling,facing=south,base_connected=false,tip_connected=true,base_antenna=false": {
+      "model": "skylands:block/pale_celestium_antenna_float_tip"
+    },
+    "face=ceiling,facing=south,base_connected=false,tip_connected=true,base_antenna=true": {
+      "model": "skylands:block/pale_celestium_antenna_float_tip"
+    },
+    "face=ceiling,facing=south,base_connected=true,tip_connected=false,base_antenna=false": {
       "model": "skylands:block/pale_celestium_antenna",
       "x": 180
     },
-    "face=ceiling,facing=west": {
+    "face=ceiling,facing=south,base_connected=true,tip_connected=false,base_antenna=true": {
+      "model": "skylands:block/pale_celestium_antenna_float_tip",
+      "x": 180
+    },
+    "face=ceiling,facing=south,base_connected=true,tip_connected=true,base_antenna=false": {
+      "model": "skylands:block/pale_celestium_antenna_base",
+      "x": 180
+    },
+    "face=ceiling,facing=south,base_connected=true,tip_connected=true,base_antenna=true": {
+      "model": "skylands:block/pale_celestium_antenna_base_tip",
+      "x": 180
+    },
+    "face=ceiling,facing=west,base_connected=false,tip_connected=false,base_antenna=false": {
+      "model": "skylands:block/pale_celestium_antenna_float",
+      "x": 180,
+      "y": 90
+    },
+    "face=ceiling,facing=west,base_connected=false,tip_connected=false,base_antenna=true": {
+      "model": "skylands:block/pale_celestium_antenna_float",
+      "x": 180,
+      "y": 90
+    },
+    "face=ceiling,facing=west,base_connected=false,tip_connected=true,base_antenna=false": {
+      "model": "skylands:block/pale_celestium_antenna_float_tip",
+      "y": 90
+    },
+    "face=ceiling,facing=west,base_connected=false,tip_connected=true,base_antenna=true": {
+      "model": "skylands:block/pale_celestium_antenna_float_tip",
+      "y": 90
+    },
+    "face=ceiling,facing=west,base_connected=true,tip_connected=false,base_antenna=false": {
       "model": "skylands:block/pale_celestium_antenna",
+      "x": 180,
+      "y": 90
+    },
+    "face=ceiling,facing=west,base_connected=true,tip_connected=false,base_antenna=true": {
+      "model": "skylands:block/pale_celestium_antenna_float_tip",
+      "x": 180,
+      "y": 90
+    },
+    "face=ceiling,facing=west,base_connected=true,tip_connected=true,base_antenna=false": {
+      "model": "skylands:block/pale_celestium_antenna_base",
+      "x": 180,
+      "y": 90
+    },
+    "face=ceiling,facing=west,base_connected=true,tip_connected=true,base_antenna=true": {
+      "model": "skylands:block/pale_celestium_antenna_base_tip",
       "x": 180,
       "y": 90
     }

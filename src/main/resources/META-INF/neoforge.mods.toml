@@ -11,6 +11,25 @@ config="skylands.mixins.json"
 config="skylands.streamsreflowing.mixins.json"
 requiredMods=["streamsreflowing"]
 
+# Exact-version, client-only optional map compatibility.
+[[mixins]]
+config="skylands.xaero-worldmap.mixins.json"
+requiredMods=["xaeroworldmap"]
+
+[[mixins]]
+config="skylands.xaero-minimap.mixins.json"
+requiredMods=["xaerominimap"]
+
+# Exact-version native split skylight compatibility.
+[[mixins]]
+config="skylands.scalablelux.mixins.json"
+requiredMods=["scalablelux"]
+
+# Optional native registry acceptance observer.
+[[mixins]]
+config="skylands.coldsweat.mixins.json"
+requiredMods=["cold_sweat"]
+
 [[mods]]
 modId="${mod_id}"
 version="${mod_version}"
@@ -54,3 +73,13 @@ type="required"
 versionRange="[2.0.1,3)"
 ordering="AFTER"
 side="CLIENT"
+
+# Optional, but reject unverified lighting engines before world loading.
+# Keep this allowlist synchronized with ScalableLuxVersions.java.
+[[dependencies.${mod_id}]]
+modId="scalablelux"
+type="optional"
+versionRange="[0.1.0.1+neoforge.1cb1e91],[0.3.0-alpha.0.8+1.21.1]"
+ordering="NONE"
+side="BOTH"
+reason="Split skylight requires an inspected ScalableLux lighting engine. Install a supported version or remove ScalableLux."

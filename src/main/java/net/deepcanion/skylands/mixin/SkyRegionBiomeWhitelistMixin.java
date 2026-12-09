@@ -1,5 +1,6 @@
 package net.deepcanion.skylands.mixin;
 
+import net.deepcanion.skylands.worldgen.VerticalLayout;
 import net.deepcanion.skylands.SkyLands;
 import net.deepcanion.skylands.config.GameplayConfig;
 import net.deepcanion.skylands.worldgen.SkyBiomes;
@@ -82,7 +83,7 @@ public abstract class SkyRegionBiomeWhitelistMixin {
                                                     Climate.Sampler sampler,
                                                     CallbackInfoReturnable<Holder<Biome>> cir) {
         // Do not change normal Overworld biomes or recursively classify them.
-        if (quartY * 4 < 290 || skylands$samplingGround.get()) return;
+        if (quartY * 4 < VerticalLayout.biomeStartY() || skylands$samplingGround.get()) return;
 
         Holder<Biome> selected = cir.getReturnValue();
         if (!skylands$isSkyBiome(selected)) return;

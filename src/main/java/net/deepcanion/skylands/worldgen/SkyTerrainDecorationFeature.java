@@ -26,7 +26,7 @@ public final class SkyTerrainDecorationFeature extends Feature<SkyTerrainThemeCo
         for(int i=0;i<26;i++) {
             int x=x0+random.nextInt(16),z=z0+random.nextInt(16);
             // Sky islands can have several surfaces in the same column.
-            for(int y=SkyIslandShape.MAX_Y;y>=301;y--) {
+            for(int y=SkyIslandShape.maxY();y>=VerticalLayout.at(301);y--) {
                 at.set(x,y,z);
                 // Arid dune sand can be several blocks deep, so check its
                 // underlying rock rather than mistaking Golden sandy shores.

@@ -16,12 +16,12 @@ final class SkyTerrainLakeDecorations {
         RandomSource rng=RandomSource.create(SkyTerrainPatterns.mix(seed,chunkX,0,chunkZ,0x4c123a01L));
         BlockPos.MutableBlockPos cursor=new BlockPos.MutableBlockPos();
         // Most chunks contain no Cherry islands; avoid scanning those chunks.
-        if(!level.getBiome(cursor.set(chunkX+8,385,chunkZ+8)).is(SkyBiomes.CHERRY))return;
+        if(!level.getBiome(cursor.set(chunkX+8,VerticalLayout.at(385),chunkZ+8)).is(SkyBiomes.CHERRY))return;
         for(int attempt=0;attempt<50;attempt++) {
             int x=chunkX+1+rng.nextInt(14), z=chunkZ+1+rng.nextInt(14);
-            if(!level.getBiome(cursor.set(x,385,z)).is(SkyBiomes.CHERRY))continue;
+            if(!level.getBiome(cursor.set(x,VerticalLayout.at(385),z)).is(SkyBiomes.CHERRY))continue;
             // The high-altitude lakes are uncommon; do not touch Overworld ponds.
-            for(int y=SkyIslandShape.MAX_Y-4;y>=SkyIslandShape.MIN_Y+12;y--) {
+            for(int y=SkyIslandShape.maxY()-4;y>=SkyIslandShape.minY()+12;y--) {
                 cursor.set(x,y,z);
                 BlockState surface=level.getBlockState(cursor);
                 if(surface.is(Blocks.WATER) && level.getBlockState(cursor.above()).isAir()) {

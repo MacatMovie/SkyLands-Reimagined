@@ -631,7 +631,7 @@ final class SkyTerrainFoliage {
             if(top==null || (top.themeIndex()!=0 && top.themeIndex()!=1
                     && top.themeIndex()!=5))continue;
             int y=top.position().getY()-3-rng.nextInt(19);
-            if(y<SkyIslandShape.MIN_Y+10)continue;
+            if(y<SkyIslandShape.minY()+10)continue;
             BlockPos p=new BlockPos(x,y,z);
             if(!level.ensureCanWrite(p)||!naturalSpringRock(level.getBlockState(p),top.themeIndex()))continue;
             if(!naturalSpringRock(level.getBlockState(p.above()),top.themeIndex())
@@ -681,7 +681,7 @@ final class SkyTerrainFoliage {
     // Vanilla grass patches should also support pink petals and bamboo, but
     // are only considered when the Skyrock beneath proves we are on a sky island.
     private static Surface cherryGround(WorldGenLevel level,BlockPos.MutableBlockPos cursor,int x,int z) {
-        for(int y=SkyIslandShape.MAX_Y;y>=SkyIslandShape.MIN_Y;y--) {
+        for(int y=SkyIslandShape.maxY();y>=SkyIslandShape.minY();y--) {
             cursor.set(x,y,z);
             BlockState ground=level.getBlockState(cursor);
             if(ground.is(PALETTES[5].top().getBlock()) || ground.is(Blocks.GRASS_BLOCK)) {
@@ -700,7 +700,7 @@ final class SkyTerrainFoliage {
     /** Find topsoil even if trees already cover it (for ground-color patches). */
     private static Surface surfaceAt(WorldGenLevel level,BlockPos.MutableBlockPos cursor,
                                      int x,int z,boolean requireAir) {
-        for(int y=SkyIslandShape.MAX_Y;y>=SkyIslandShape.MIN_Y;y--) {
+        for(int y=SkyIslandShape.maxY();y>=SkyIslandShape.minY();y--) {
             cursor.set(x,y,z);
             BlockState state=level.getBlockState(cursor);
             // Vanilla sand also appears at Golden shores. Only recognize it

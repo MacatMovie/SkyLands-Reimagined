@@ -92,7 +92,7 @@ public final class IslandTemplateFeature extends Feature<TemplateFeatureConfigur
             bounds = template.getBoundingBox(settings, placement);
         }
         if (bounds.minY() < level.getMinBuildHeight() || bounds.maxY() >= level.getMaxBuildHeight()) return false;
-        if (!surfaceLauncher && bounds.maxY() >= SkyIslandShape.MIN_Y
+        if (!surfaceLauncher && bounds.maxY() >= SkyIslandShape.minY()
                 && SkyTerrainStructureGuard.wouldIntersect(level.getSeed(),
                         level.getLevel().getChunkSource().getGenerator().getBiomeSource(),
                         level.getLevel().getChunkSource().randomState().sampler(),

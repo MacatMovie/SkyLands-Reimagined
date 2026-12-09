@@ -57,7 +57,7 @@ public final class TemperatureCompatibility {
     }
 
     public static Mode heatMode() {
-        if (ModList.get().isLoaded("cold_sweat") && setting(GameplayConfig.COLD_SWEAT_INTEGRATION))
+        if (ColdSweatNativeTrial.active() || (ModList.get().isLoaded("cold_sweat") && setting(GameplayConfig.COLD_SWEAT_INTEGRATION)))
             return Mode.COLD_SWEAT;
         if (ModList.get().isLoaded("legendarysurvivaloverhaul") && setting(GameplayConfig.LSO_INTEGRATION))
             return Mode.LSO;
@@ -67,7 +67,7 @@ public final class TemperatureCompatibility {
     }
 
     public static Mode coldMode() {
-        if (ModList.get().isLoaded("cold_sweat") && setting(GameplayConfig.COLD_SWEAT_INTEGRATION))
+        if (ColdSweatNativeTrial.active() || (ModList.get().isLoaded("cold_sweat") && setting(GameplayConfig.COLD_SWEAT_INTEGRATION)))
             return Mode.COLD_SWEAT;
         if (ModList.get().isLoaded("legendarysurvivaloverhaul") && setting(GameplayConfig.LSO_INTEGRATION))
             return Mode.LSO;
@@ -100,12 +100,19 @@ public final class TemperatureCompatibility {
             clearAttributes(player);
             return;
         }
+        // Native trial data owns temperatures; never apply the legacy player offsets on top.
+        if (ColdSweatNativeTrial.active()) {
+            clearAttributes(player);
+            ColdSweatNativeTrial.checkConfig();
+            return;
+        }
         Mode heat = heatMode();
         Mode cold = coldMode();
         if (heat == Mode.SKYLANDS && cold == Mode.SKYLANDS) {
             // Preserve the original per-player cost when no adapter is active.
             // Remove leftovers if a server administrator has toggled integration off.
-            if (ModList.get().isLoaded("thermoo") || ModList.get().isLoaded("legendarysurvivaloverhaul"))
+            if (ModList.get().isLoaded("cold_sweat") || ModList.get().isLoaded("thermoo")
+                    || ModList.get().isLoaded("legendarysurvivaloverhaul"))
                 clearAttributes(player);
             return;
         }
@@ -154,10 +161,10 @@ public final class TemperatureCompatibility {
         // Cold Sweat's world temperature is measured in MC units (1 MC = 45 F
         // of differential). The old +/-0.6 Arid offset shifted its thermometer
         // only ~27 F, leaving days mild and nights barely below its comfort
-        // range at high altitudes. Make Arid genuinely extreme while leaving
-        // the confirmed-good Lavic and Glaciated offsets unchanged.
+        // range at high altitudes. Dev 23 softens the earlier 1.50 daytime
+        // offset while leaving the night, Lavic and Glaciated offsets unchanged.
         attribute(player, "cold_sweat:world_temperature", HEAT_ENV,
-                heat == Mode.COLD_SWEAT && heatExposure && !protectsHeat ? (lavic ? 0.40 : 1.50) : 0);
+                heat == Mode.COLD_SWEAT && heatExposure && !protectsHeat ? (lavic ? 0.40 : 1.10) : 0);
         attribute(player, "cold_sweat:world_temperature", COLD_ENV,
                 cold == Mode.COLD_SWEAT && coldExposure && !protectsCold ? (glaciated ? -0.40 : -1.70) : 0);
         // Protection must actually stop damage and reverse temperature buildup,
@@ -354,7 +361,7 @@ public final class TemperatureCompatibility {
             double impulse = 0;
             if (protectHeat && core > 0) impulse = -Math.min(5.0, core);
             else if (protectCold && core < 0) impulse = Math.min(5.0, -core);
-            else if (!protectHeat && heat) impulse = 2.5;
+            else if (!protectHeat && heat) impulse = player.level().getBiome(player.blockPosition()).is(SkyBiomes.ARID) ? 1.0 : 2.5;
             else if (!protectCold && cold) impulse = -2.5;
             if (impulse != 0) coldSweatAdd.invoke(null, player, coldSweatCore, impulse);
         } catch (ReflectiveOperationException | LinkageError exception) {

@@ -5,7 +5,8 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 /** Editable from the main menu. Gameplay uses the server's copy; HUD state is sent explicitly. */
 public final class GameplayConfig {
     public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.BooleanValue STAMINA_ENABLED;
+    public static final ModConfigSpec.BooleanValue STAMINA_ENABLED, GLIDER_ENABLED;
+    public static final ModConfigSpec.BooleanValue FREEFALL_ENABLED, LUX_DIAGNOSTICS;
     public static final ModConfigSpec.DoubleValue GLIDER_DURATION;
     public static final ModConfigSpec.DoubleValue STAMINA_REFILL;
     // Existing sky-biome hazards can be disabled independently by modpack creators.
@@ -22,6 +23,8 @@ public final class GameplayConfig {
     public static final ModConfigSpec.BooleanValue GENERATE_FALLEN_ISLANDS;
     public static final ModConfigSpec.BooleanValue GENERATE_SURFACE_CAVES;
     public static final ModConfigSpec.IntValue SURFACE_CAVE_FREQUENCY;
+    public static final ModConfigSpec.IntValue NEW_WORLD_ISLAND_OFFSET;
+    public static final ModConfigSpec.BooleanValue PREFER_UNDERLYING_NOISE;
     public static final ModConfigSpec.BooleanValue EXPERIMENTAL_SKYLIGHT;
     public static final ModConfigSpec.BooleanValue LIMIT_SKY_WATER, LIMIT_SKY_MOLTEN_METAL;
     public static final ModConfigSpec.IntValue WATERFALL_SKY_START_Y;
@@ -33,7 +36,13 @@ public final class GameplayConfig {
 
     static {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
+        builder.translation("skylands.configuration.freefall").push("freefall");
+        FREEFALL_ENABLED = builder.comment("Enable the toggleable freefall/dive mechanic. The server decides; normal falling and gliding are unaffected.")
+                .translation("skylands.configuration.freefallEnabled").define("enabled", true);
+        builder.pop();
         builder.translation("skylands.configuration.glider").push("glider");
+        GLIDER_ENABLED = builder.comment("Enable gliding and normal Sky Lands glider acquisition. Restart after changing. Existing items remain registered.")
+                .translation("skylands.configuration.gliderEnabled").define("enabled", true);
         STAMINA_ENABLED = builder.comment("Enable glider stamina. Disable for unlimited gliding and no stamina HUD. Freefall is unchanged. In multiplayer the server's setting applies; your local setting is for your singleplayer worlds.")
                 .translation("skylands.configuration.staminaEnabled").define("staminaEnabled", true);
         GLIDER_DURATION = builder.comment("Seconds to drain a full unenchanted glider stamina bar at 20 ticks/second. Default 12.5 preserves the old drain rate; the exhaustion cutoff ends usable flight slightly earlier. Lightweight still reduces drain at each level.")
@@ -70,7 +79,8 @@ public final class GameplayConfig {
         builder.translation("skylands.configuration.temperatureIntegration").push("integration");
         COLD_SWEAT_INTEGRATION = builder.comment(
                 "Let Cold Sweat handle both heat and cold instead of SkyLands' native hazards.",
-                "Automatically active only when Cold Sweat is installed. Takes priority over the other integrations.")
+                "Automatically active only when Cold Sweat is installed. Takes priority over the other integrations.",
+                "The optional native Cold Sweat 2.4.5 datapack is experimental; the established adapter remains the default.")
                 .translation("skylands.configuration.coldSweatIntegration").define("coldSweat", true);
         LSO_INTEGRATION = builder.comment(
                 "Let Legendary Survival Overhaul handle heat and cold instead of SkyLands' native hazards.",
@@ -87,6 +97,18 @@ public final class GameplayConfig {
                 "Disabling this keeps their armor statistics unchanged and hides their protection tooltips.")
                 .translation("skylands.configuration.temperatureHelmetsEnabled").define("temperatureHelmetsEnabled", true);
         builder.pop();
+        builder.pop();
+        builder.translation("skylands.configuration.verticalLayout").push("verticalLayout");
+        NEW_WORLD_ISLAND_OFFSET = builder.comment(
+                "New worlds only: -1 automatically selects a height for Tectonic, or 0 retains the original layout.",
+                "Positive offsets are rounded up to a multiple of 16. The selected profile is saved with each world.",
+                "The build ceiling and split skylight move automatically. Never change a generated world's profile.")
+                .translation("skylands.configuration.newWorldIslandOffset").worldRestart().defineInRange("newWorldIslandOffset", -1, -1, 1248);
+        PREFER_UNDERLYING_NOISE = builder.comment(
+                "Experimental compatibility for original-height worlds: use another generator's Overworld noise settings if Sky Lands' own override exactly matches the loaded vanilla resource.",
+                "Only enable for new disposable worlds; changing terrain generation in an existing world can cause chunk seams.",
+                "Raised profiles already use the underlying generator.")
+                .translation("skylands.configuration.preferUnderlyingNoise").worldRestart().define("preferUnderlyingOverworldNoise", false);
         builder.pop();
         builder.translation("skylands.configuration.islandDensity").push("islandDensity");
         builder.translation("skylands.configuration.skyBiomes").push("skyBiomes");
@@ -134,11 +156,14 @@ public final class GameplayConfig {
         EXPERIMENTAL_SKYLIGHT = builder.comment(
                 "Enable split skylight beneath high SkyLands islands (default: true).",
                 "When enabled, upper islands remain opaque and caves remain shaded,",
-                "while an additional sky-light source restores daylight beneath Y=240.",
-                "Disable for entirely vanilla skylight. A world restart is required;",
+                "while an additional sky-light source restores daylight beneath the resolved sky-layer boundary.",
+                "Automatically uses the native adapter if a supported ScalableLux build is installed.",
+                "Disable to use the installed lighting engine without Sky Lands split skylight. A world restart is required;",
                 "previously saved lighting may need relighting after switching modes.")
                 .translation("skylands.configuration.experimentalSkylight")
                 .worldRestart().define("experimentalSkylight", true);
+        LUX_DIAGNOSTICS = builder.comment("Enable sampled ScalableLux diagnostic logging and the operator-only /skylands_luxdiag command. Off by default; does not change lighting. Restart after changing to refresh command availability.")
+                .translation("skylands.configuration.luxDiagnostics").define("luxDiagnostics", false);
         builder.pop();
         builder.translation("skylands.configuration.skyWaterfalls").push("skyWaterfalls");
         LIMIT_SKY_WATER = builder.comment(

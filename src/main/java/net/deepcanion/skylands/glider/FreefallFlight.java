@@ -1,7 +1,6 @@
 package net.deepcanion.skylands.glider;
 
 import net.deepcanion.skylands.registry.ModItems;
-import net.deepcanion.skylands.registry.ModParticles;
 import net.deepcanion.skylands.registry.ModSounds;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
@@ -26,7 +25,8 @@ public final class FreefallFlight {
         long now = player.level().getGameTime(), previous = data.getLong(LAST_TOGGLE);
         if (data.contains(LAST_TOGGLE) && now >= previous && now - previous < 4) return;
         data.putLong(LAST_TOGGLE, now);
-        boolean active = !data.getBoolean(ACTIVE) && eligible(player);
+        boolean active = net.deepcanion.skylands.config.GameplayConfig.FREEFALL_ENABLED.get()
+                && !data.getBoolean(ACTIVE) && eligible(player);
         data.putBoolean(ACTIVE, active);
         PacketDistributor.sendToPlayer(player, new FreefallPayload(active));
         player.hurtMarked = true;
@@ -35,7 +35,8 @@ public final class FreefallFlight {
     public static void tick(Player player) {
         var data = player.getPersistentData();
         if (!data.getBoolean(ACTIVE)) return;
-        if (!eligible(player)) {
+        if (!eligible(player) || (player instanceof ServerPlayer
+                && !net.deepcanion.skylands.config.GameplayConfig.FREEFALL_ENABLED.get())) {
             if (player instanceof ServerPlayer serverPlayer) {
                 data.putBoolean(ACTIVE, false);
                 PacketDistributor.sendToPlayer(serverPlayer, new FreefallPayload(false));
@@ -50,12 +51,7 @@ public final class FreefallFlight {
             player.setDeltaMovement(velocity.x, vertical, velocity.z);
             // Native gravity and fall damage remain enabled; never leave a no-gravity flag behind.
         }
-        if (player.level().isClientSide() && player.isLocalPlayer()) {
-            var random = player.getRandom();
-            for (int i = 0; i < 2; i++) player.level().addParticle(ModParticles.FAST.get(),
-                    player.getX() + random.nextDouble() * 30 - 15, player.getY() + random.nextDouble() * 30 - 15,
-                    player.getZ() + random.nextDouble() * 30 - 15, 0, 1, 0);
-        } else if (player instanceof ServerPlayer serverPlayer) {
+        if (player instanceof ServerPlayer serverPlayer) {
             if (player.tickCount % 20 == 0) PacketDistributor.sendToPlayer(serverPlayer, new FreefallPayload(true));
             long now = player.level().getGameTime();
             if (!data.contains(NEXT_SOUND) || now >= data.getLong(NEXT_SOUND)) {

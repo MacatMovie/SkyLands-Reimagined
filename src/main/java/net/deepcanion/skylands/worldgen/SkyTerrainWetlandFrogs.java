@@ -25,7 +25,7 @@ final class SkyTerrainWetlandFrogs {
         BlockPos.MutableBlockPos water = new BlockPos.MutableBlockPos();
         for (int attempt=0; attempt<16; attempt++) {
             int x=chunkX+2+rng.nextInt(12), z=chunkZ+2+rng.nextInt(12);
-            for (int y=SkyIslandShape.MAX_Y-4; y>=SkyIslandShape.MIN_Y+12; y--) {
+            for (int y=SkyIslandShape.maxY()-4; y>=SkyIslandShape.minY()+12; y--) {
                 water.set(x,y,z);
                 if (!level.getBlockState(water).is(Blocks.WATER)
                         || !level.getBlockState(water.above()).isAir()

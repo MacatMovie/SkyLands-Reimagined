@@ -77,7 +77,7 @@ public final class SkyTerrainFeature extends Feature<SkyTerrainThemeConfiguratio
                 if (sx < chunkX - 260 || sx > chunkX + 275
                         || sz < chunkZ - 260 || sz > chunkZ + 275) continue;
                 Holder<Biome> anchor = biomeSource.getNoiseBiome(
-                        QuartPos.fromBlock(sx), QuartPos.fromBlock(350),
+                        QuartPos.fromBlock(sx), QuartPos.fromBlock(VerticalLayout.sampleY()),
                         QuartPos.fromBlock(sz), sampler);
                 String theme = themeOf(anchor);
                 if (theme == null) continue;
@@ -90,7 +90,7 @@ public final class SkyTerrainFeature extends Feature<SkyTerrainThemeConfiguratio
                             int neighborX=SkyIslandShape.siteX(seed,neighborGX,neighborGZ);
                             int neighborZ=SkyIslandShape.siteZ(seed,neighborGX,neighborGZ);
                             Holder<Biome> neighborBiome=biomeSource.getNoiseBiome(
-                                    QuartPos.fromBlock(neighborX),QuartPos.fromBlock(350),
+                                    QuartPos.fromBlock(neighborX),QuartPos.fromBlock(VerticalLayout.sampleY()),
                                     QuartPos.fromBlock(neighborZ),sampler);
                             if(!"lavic".equals(themeOf(neighborBiome)))return List.of();
                             return SkyIslandShape.sites(seed,neighborGX,neighborGZ,"lavic");
@@ -134,7 +134,7 @@ public final class SkyTerrainFeature extends Feature<SkyTerrainThemeConfiguratio
         }
 
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
-        SkyTerrainPalette[] materialAt = new SkyTerrainPalette[SkyIslandShape.MAX_Y - SkyIslandShape.MIN_Y + 2];
+        SkyTerrainPalette[] materialAt = new SkyTerrainPalette[SkyIslandShape.maxY() - SkyIslandShape.minY() + 2];
         BlockState cherryMoss = BuiltInRegistries.BLOCK.get(SkyLands.id("cherry_mossy_skyrock")).defaultBlockState();
         BlockState goldenMoss = BuiltInRegistries.BLOCK.get(SkyLands.id("golden_mossy_skyrock")).defaultBlockState();
         BlockState swampMoss = BuiltInRegistries.BLOCK.get(SkyLands.id("swamp_mossy_skyrock")).defaultBlockState();
@@ -146,7 +146,7 @@ public final class SkyTerrainFeature extends Feature<SkyTerrainThemeConfiguratio
         for (int x = chunkX; x < chunkX + 16; x++) {
             for (int z = chunkZ; z < chunkZ + 16; z++) {
                 List<ThemedIsland> column = null;
-                int low = SkyIslandShape.MAX_Y, high = SkyIslandShape.MIN_Y;
+                int low = SkyIslandShape.maxY(), high = SkyIslandShape.minY();
                 for (ThemedIsland themed : candidateIslands) {
                     if (!themed.island.touches(x, z)) continue;
                     if (column == null) column = new ArrayList<>(4);
@@ -189,8 +189,8 @@ public final class SkyTerrainFeature extends Feature<SkyTerrainThemeConfiguratio
                         ? SkyTerrainLavicHydrology.sample(seed, x, z,
                             SkyTerrainSubregions.lavic(seed, x, z))
                         : SkyTerrainLavicHydrology.NONE;
-                low = Math.max(low, SkyIslandShape.MIN_Y);
-                high = Math.min(high, SkyIslandShape.MAX_Y);
+                low = Math.max(low, SkyIslandShape.minY());
+                high = Math.min(high, SkyIslandShape.maxY());
                 if (low > high) continue;
 
                 // Compose overlapping landmasses before selecting surface blocks.
@@ -200,20 +200,20 @@ public final class SkyTerrainFeature extends Feature<SkyTerrainThemeConfiguratio
                     for (ThemedIsland island : column) {
                         if (island.column.solid(y)) { owner = island.palette; break; }
                     }
-                    materialAt[y - SkyIslandShape.MIN_Y] = owner;
+                    materialAt[y - SkyIslandShape.minY()] = owner;
                 }
 
                 // Measure separate solid shelves; apply the diorite lower band to
                 // BOTH Swamp and Glaciated islands, never across cave voids.
                 java.util.Arrays.fill(lowerSwampBand, false);
                 for (int y = low; y <= high;) {
-                    if (materialAt[y - SkyIslandShape.MIN_Y] == null) { y++; continue; }
+                    if (materialAt[y - SkyIslandShape.minY()] == null) { y++; continue; }
                     int bottom = y;
-                    while (y <= high && materialAt[y - SkyIslandShape.MIN_Y] != null) y++;
+                    while (y <= high && materialAt[y - SkyIslandShape.minY()] != null) y++;
                     int top = y - 1;
                     int cut = bottom + (int)((top-bottom)*.48);
                     for (int yy=bottom; yy<=cut; yy++) {
-                        lowerSwampBand[yy - SkyIslandShape.MIN_Y] = true;
+                        lowerSwampBand[yy - SkyIslandShape.minY()] = true;
                     }
                 }
 
@@ -222,7 +222,7 @@ public final class SkyTerrainFeature extends Feature<SkyTerrainThemeConfiguratio
                 int airAbove = high + 16;
                 int soilRemaining = 0;
                 for (int y = high; y >= low; y--) {
-                    int index = y - SkyIslandShape.MIN_Y;
+                    int index = y - SkyIslandShape.minY();
                     SkyTerrainPalette owner = materialAt[index];
                     if (owner == null) {
                         airAbove++;
@@ -411,7 +411,7 @@ public final class SkyTerrainFeature extends Feature<SkyTerrainThemeConfiguratio
                     // ice cap from one island must never freeze a lake carved
                     // into the other theme's actual, visible terrain.
                     if (lake.frozen()) {
-                        int floorIndex = lake.top() - SkyIslandShape.MIN_Y;
+                        int floorIndex = lake.top() - SkyIslandShape.minY();
                         if (floorIndex < 0 || floorIndex >= materialAt.length
                                 || materialAt[floorIndex] != themed.palette) continue;
                     }
@@ -464,14 +464,12 @@ public final class SkyTerrainFeature extends Feature<SkyTerrainThemeConfiguratio
                     break;
                 }
 
-                // Single-block, ceiling-attached Celestium ornaments on exposed
-                // undersides, similar to grass/foliage on the upper surfaces.
-                // A selected rock face places exactly ONE block underneath it;
-                // never extend a spike into a multi-block dripstone-like chain.
+                // Ceiling-attached Celestium ornaments on exposed undersides.
+                // Keep the root frequency; longer chains are more frequent, with rare 5–6 block tips.
                 // The per-position seed hash makes decoration repeatable without
                 // relying on feature random order or loading neighboring chunks.
                 for (int y = low + 1; y <= high; y++) {
-                    int index = y - SkyIslandShape.MIN_Y;
+                    int index = y - SkyIslandShape.minY();
                     SkyTerrainPalette owner = materialAt[index];
                     if (owner == null || !owner.hasUndersideCrystals()
                             || materialAt[index - 1] != null) continue;
@@ -482,7 +480,25 @@ public final class SkyTerrainFeature extends Feature<SkyTerrainThemeConfiguratio
                     BlockState spike = owner.spike().setValue(
                             net.deepcanion.skylands.block.AttachedBlock.FACING,
                             Direction.from2DDataValue((int)((choice >>> 20) & 3L)));
-                    if (level.setBlock(pos, spike, Block.UPDATE_CLIENTS)) changed++;
+                    int roll = (int)((choice >>> 24) & 255L);
+                    int desired = roll < 128 ? 1 : roll < 192 ? 2 : roll < 228 ? 3
+                            : roll < 246 ? 4 : roll < 254 ? 5 : 6;
+                    int length = 0;
+                    for (int i = 0; i < desired; i++) {
+                        pos.set(x, y - 1 - i, z);
+                        if (pos.getY() < level.getMinBuildHeight() || !level.getBlockState(pos).isAir()) break;
+                        length++;
+                    }
+                    // All pieces stay in this column, within this chunk. Determine the actual length
+                    // first so truncated chains still have a valid tip and never overwrite terrain.
+                    for (int i = 0; i < length; i++) {
+                        pos.set(x, y - 1 - i, z);
+                        var segment = length == 1 ? net.deepcanion.skylands.block.CelestiumSpikeBlock.Segment.SINGLE
+                                : i == 0 ? net.deepcanion.skylands.block.CelestiumSpikeBlock.Segment.BASE
+                                : i == length - 1 ? net.deepcanion.skylands.block.CelestiumSpikeBlock.Segment.TIP
+                                : net.deepcanion.skylands.block.CelestiumSpikeBlock.Segment.MIDDLE;
+                        if (level.setBlock(pos, spike.setValue(net.deepcanion.skylands.block.CelestiumSpikeBlock.SEGMENT, segment), Block.UPDATE_CLIENTS)) changed++;
+                    }
                 }
             }
         }

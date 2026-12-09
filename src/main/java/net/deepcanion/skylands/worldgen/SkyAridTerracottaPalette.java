@@ -31,7 +31,7 @@ final class SkyAridTerracottaPalette {
     }
     static BlockState stone(int y,double warp) {
         // Bands are 2-4 blocks thick and share a common vertical datum.
-        int band=Math.floorMod((int)Math.floor((y + warp - 286) / 3.0),BANDS.length);
+        int band=Math.floorMod((int)Math.floor((y + warp - VerticalLayout.at(286)) / 3.0),BANDS.length);
         return BANDS[band];
     }
     /** Quieter broad terracotta patches on freestanding arches. The highlands
@@ -42,7 +42,7 @@ final class SkyAridTerracottaPalette {
                 warp(seed,x,z));
     }
     static BlockState archStone(int y,double broad,double warp) {
-        double vertical=(y+warp)/9.0;
+        double vertical=(y-VerticalLayout.offset()+warp)/9.0;
         int stripe=Math.floorMod((int)Math.floor(vertical),5);
         if(broad>.72 && stripe==0)return Blocks.RED_TERRACOTTA.defaultBlockState();
         if(broad<.24 && stripe>=3)return Blocks.BROWN_TERRACOTTA.defaultBlockState();

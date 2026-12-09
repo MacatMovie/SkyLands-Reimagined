@@ -17,5 +17,10 @@
         "canvas": 8
       }
     }
-  }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "skylands:glider_enabled"
+    }
+  ]
 }

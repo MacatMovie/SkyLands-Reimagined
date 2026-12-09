@@ -41,6 +41,14 @@ import net.minecraft.nbt.CompoundTag;
 import net.deepcanion.skylands.registry.ModEntities;
 
 public class SkyAutomatonBruteEntity extends Monster implements GeoEntity {
+    /** Conservative visual bounds for animated geometry; never changes the collision hitbox. */
+    @Override
+    public net.minecraft.world.phys.AABB getBoundingBoxForCulling() {
+        return super.getBoundingBoxForCulling().minmax(new net.minecraft.world.phys.AABB(
+                getX() - 2.5, getY() + (-1.0), getZ() - 2.5,
+                getX() + 2.5, getY() + 5.0, getZ() + 2.5));
+    }
+
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(SkyAutomatonBruteEntity.class, EntityDataSerializers.BOOLEAN);
 	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(SkyAutomatonBruteEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(SkyAutomatonBruteEntity.class, EntityDataSerializers.STRING);

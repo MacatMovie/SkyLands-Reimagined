@@ -104,7 +104,7 @@ final class SkyTerrainTemplates {
         // FEATURES writes are limited to a 3x3 region, not just the originating
         // chunk. Check every corner BEFORE placing so large trees don't truncate.
         // Templates wider than this region are rejected, never half-generated.
-        if (box.minY() < (grounded ? level.getMinBuildHeight() : SkyIslandShape.MIN_Y)
+        if (box.minY() < (grounded ? level.getMinBuildHeight() : SkyIslandShape.minY())
                 || box.maxY() >= level.getMaxBuildHeight()
                 || box.minX() < chunkX - 16 || box.maxX() >= chunkX + 32
                 || box.minZ() < chunkZ - 16 || box.maxZ() >= chunkZ + 32) return false;
@@ -175,7 +175,7 @@ final class SkyTerrainTemplates {
                 // rock pillars down to the actual Overworld below the islands.
                 for (int dy = 1; dy <= drop; dy++) {
                     int y = foundationY - dy;
-                    if (y < SkyIslandShape.MIN_Y || y >= level.getMaxBuildHeight()) break;
+                    if (y < SkyIslandShape.minY() || y >= level.getMaxBuildHeight()) break;
                     pos.set(x, y, z);
                     if (!level.ensureCanWrite(pos)) break;
                     BlockState old = level.getBlockState(pos);
@@ -196,7 +196,7 @@ final class SkyTerrainTemplates {
         // texture trapped immediately beneath their base. Do not alter any exposed
         // outside surfaces or player-built structures farther away.
         for (int x = box.minX(); x <= box.maxX(); x++) for (int z = box.minZ(); z <= box.maxZ(); z++) {
-            for (int y = Math.max(SkyIslandShape.MIN_Y, foundationY - 9);
+            for (int y = Math.max(SkyIslandShape.minY(), foundationY - 9);
                      y <= Math.min(box.maxY(), groundAir.getY() + 1); y++) {
                 pos.set(x, y, z);
                 if (!level.ensureCanWrite(pos)) continue;

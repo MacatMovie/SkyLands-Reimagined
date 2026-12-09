@@ -35,7 +35,7 @@ public final class SmallFallenIslandFeature extends Feature<NoneFeatureConfigura
         RandomSource random = context.random();
         int cx = origin.getX(), cz = origin.getZ();
         int ground = groundSurface(level, cx, cz);
-        if (ground < level.getMinBuildHeight() + 18 || ground > 225) return false;
+        if (ground < level.getMinBuildHeight() + 18 || ground > VerticalLayout.at(225)) return false;
 
         long seed = level.getSeed();
         var source = level.getLevel().getChunkSource();
@@ -184,11 +184,11 @@ public final class SmallFallenIslandFeature extends Feature<NoneFeatureConfigura
      * Search beneath it without generating/loading another chunk. */
     static int groundSurface(WorldGenLevel level, int x, int z) {
         int top = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z);
-        if (top > 225) {
-            BlockPos atCap = new BlockPos(x, 225, z);
+        if (top > VerticalLayout.at(225)) {
+            BlockPos atCap = new BlockPos(x, VerticalLayout.at(225), z);
             if (level.getBlockState(atCap).isSolidRender(level, atCap)) return Integer.MIN_VALUE;
         }
-        int start = Math.min(225, top - 1);
+        int start = Math.min(VerticalLayout.at(225), top - 1);
         BlockPos.MutableBlockPos probe = new BlockPos.MutableBlockPos();
         for (int y = start; y >= Math.max(level.getMinBuildHeight() + 8, -32); y--) {
             probe.set(x, y, z);

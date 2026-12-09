@@ -4,6 +4,9 @@ import java.util.HashSet;
 import java.util.Set;
 import dev.kosmx.playerAnim.api.layered.IAnimation;
 import dev.kosmx.playerAnim.api.layered.ModifierLayer;
+import dev.kosmx.playerAnim.api.layered.modifier.AbstractFadeModifier;
+import dev.kosmx.playerAnim.core.util.Ease;
+import net.deepcanion.skylands.config.CloudConfig;
 import dev.kosmx.playerAnim.minecraftApi.PlayerAnimationAccess;
 import dev.kosmx.playerAnim.minecraftApi.PlayerAnimationFactory;
 import dev.kosmx.playerAnim.minecraftApi.PlayerAnimationRegistry;
@@ -24,7 +27,7 @@ public final class FlightAnimations {
         PlayerAnimationFactory.ANIMATION_DATA_FACTORY.registerFactory(LAYER, 1000, player -> new FlightLayer());
     }
     public static void tick(Minecraft client) {
-        if (client.level == null) return;
+        if (client.level == null || client.isPaused()) return;
         for (AbstractClientPlayer player : client.level.players()) {
             var data = player.getPersistentData();
             int mode;
@@ -43,16 +46,36 @@ public final class FlightAnimations {
     private static final class FlightLayer extends ModifierLayer<IAnimation> {
         private int mode;
         void update(int next, boolean blocked) {
-            if (blocked) { mode = 0; setAnimation(null); return; }
+            if (blocked) {
+                // Immediately release poses for incompatible movement (swimming, riding, elytra).
+                if (mode != 0 || getAnimation() != null || size() > 0) {
+                    while (size() > 0) removeModifier(0);
+                    setAnimation(null);
+                    mode = 0;
+                }
+                return;
+            }
             if (next == mode) return;
+            mode = next;
+            if (next == 0) { change(null); return; }
             var playable = PlayerAnimationRegistry.getAnimation(SkyLands.id(NAMES[next]));
             if (playable == null) {
-                setAnimation(null);
+                change(null);
                 if (WARNED.add(NAMES[next])) SkyLands.LOGGER.warn("[Sky Lands] Missing player animation: {}", NAMES[next]);
                 return;
             }
-            setAnimation(playable.playAnimation());
-            mode = next;
+            change(playable.playAnimation());
+        }
+        private void change(IAnimation next) {
+            if (!CloudConfig.SMOOTH_FLIGHT_ANIMATIONS.get()) {
+                while (size() > 0) removeModifier(0);
+                setAnimation(next);
+                return;
+            }
+            // Fade from vanilla as well as between the looping poses; fade to null on landing.
+            // Bound the modifier list when rapid input repeatedly changes the pose.
+            while (size() >= 3) removeModifier(0);
+            replaceAnimationWithFade(AbstractFadeModifier.standardFadeIn(6, Ease.INOUTSINE), next, true);
         }
     }
     private FlightAnimations() { }

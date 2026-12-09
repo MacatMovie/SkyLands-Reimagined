@@ -1,0 +1,8 @@
+{
+  "parent": "block/cross",
+  "textures": {
+    "cross": "skylands:block/celestium_spike_tip",
+    "particle": "skylands:block/celestium_spike_tip"
+  },
+  "render_type": "cutout"
+}

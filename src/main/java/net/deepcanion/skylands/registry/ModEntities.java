@@ -16,6 +16,7 @@ import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
+import net.deepcanion.skylands.worldgen.VerticalLayout;
 public final class ModEntities {
     public static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(Registries.ENTITY_TYPE, SkyLands.MOD_ID);
     public static final DeferredHolder<EntityType<?>, EntityType<RisingCelestiumSpikeEntity>> RISING_CELESTIUM_SPIKE = ENTITIES.register("rising_celestium_spike",
@@ -100,11 +101,11 @@ public final class ModEntities {
         event.register(MAGMA_SLOBERT.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, ModEntities::rareNightMonster, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(LAVIC_SKY_AUTOMATON.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, ModEntities::rareNightMonster, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(IGNEO_ROBO_FELINE.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Monster::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(GOLDEN_TUC_TUC.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (type, world, reason, pos, random) -> pos.getY() > 169 && net.minecraft.world.entity.Mob.checkMobSpawnRules(type, world, reason, pos, random), RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        event.register(GOLDEN_TUC_TUC.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (type, world, reason, pos, random) -> pos.getY() > net.deepcanion.skylands.worldgen.VerticalLayout.at(169) && net.minecraft.world.entity.Mob.checkMobSpawnRules(type, world, reason, pos, random), RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(ARID_SKY_AUTOMATON.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, ModEntities::rareNightMonster, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(SKY_PHARAOH.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Monster::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(FRIENDLY_VEX.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mob::checkMobSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(HAPPY_SLOBERT.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (type, world, reason, pos, random) -> pos.getY() > 200 && net.minecraft.world.entity.Mob.checkMobSpawnRules(type, world, reason, pos, random), RegisterSpawnPlacementsEvent.Operation.REPLACE);
+        event.register(HAPPY_SLOBERT.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (type, world, reason, pos, random) -> pos.getY() > VerticalLayout.at(200) && net.minecraft.world.entity.Mob.checkMobSpawnRules(type, world, reason, pos, random), RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(ARTIFICIAL_ARACNID.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Monster::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         // Reuse vanilla natural spawning / mob caps; these OR predicates only
         // permit SkyLands' custom topsoil where vanilla spawn rules require grass.
@@ -149,7 +150,7 @@ public final class ModEntities {
         // Outside vanilla Nether fortresses, the Lavic sky surface provides
         // the same darkness-controlled wither skeleton spawn behavior.
         event.register(EntityType.WITHER_SKELETON, (type,world,reason,pos,random) ->
-                pos.getY()>SkyIslandShape.MIN_Y && world.getBiome(pos).is(SkyBiomes.LAVIC)
+                pos.getY()>SkyIslandShape.minY() && world.getBiome(pos).is(SkyBiomes.LAVIC)
                 && world.getBlockState(pos.below()).is(net.deepcanion.skylands.registry.ModBlocks.LAVIC_SKYMETAL_GRASS.get())
                 && Monster.checkMonsterSpawnRules(type,world,reason,pos,random),
                 RegisterSpawnPlacementsEvent.Operation.OR);
@@ -160,13 +161,13 @@ public final class ModEntities {
         // Natural mobs belong on the sky islands at night, not in existing low-altitude terrain
         // that happens to share the biome, and not during the day in caves under the islands.
         if (reason == MobSpawnType.NATURAL || reason == MobSpawnType.CHUNK_GENERATION) {
-            if (pos.getY() <= SkyIslandShape.MIN_Y || world.getLevel().isDay()) return false;
+            if (pos.getY() <= SkyIslandShape.minY() || world.getLevel().isDay()) return false;
         }
         return Monster.checkMonsterSpawnRules(type, world, reason, pos, random);
     }
 
     private static boolean skyAnimalGround(ServerLevelAccessor world, BlockPos pos) {
-        if(pos.getY()<=SkyIslandShape.MIN_Y || world.getMaxLocalRawBrightness(pos)<=8)return false;
+        if(pos.getY()<=SkyIslandShape.minY() || world.getMaxLocalRawBrightness(pos)<=8)return false;
         var biome=world.getBiome(pos);
         var under=world.getBlockState(pos.below());
         if(biome.is(SkyBiomes.GLACIATED))
@@ -183,7 +184,7 @@ public final class ModEntities {
     }
 
     private static boolean skyGlaciatedIce(ServerLevelAccessor world, BlockPos pos) {
-        if(pos.getY()<=SkyIslandShape.MIN_Y || !world.getBiome(pos).is(SkyBiomes.GLACIATED))return false;
+        if(pos.getY()<=SkyIslandShape.minY() || !world.getBiome(pos).is(SkyBiomes.GLACIATED))return false;
         BlockPos below=pos.below();
         if(isFrozenLake(world,below))return true;
         for(net.minecraft.core.Direction d:net.minecraft.core.Direction.Plane.HORIZONTAL)

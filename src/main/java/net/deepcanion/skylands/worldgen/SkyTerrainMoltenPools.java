@@ -33,8 +33,8 @@ final class SkyTerrainMoltenPools {
             if (free <= 0) continue;
             int x = chunkX + extent + random.nextInt(free);
             int z = chunkZ + extent + random.nextInt(free);
-            int y = SkyIslandShape.MIN_Y + 16 + random.nextInt(
-                    SkyIslandShape.MAX_Y - SkyIslandShape.MIN_Y - 32);
+            int y = SkyIslandShape.minY() + 16 + random.nextInt(
+                    SkyIslandShape.maxY() - SkyIslandShape.minY() - 32);
             boolean caveFloor = attempt % 2 == 0;
             SkyTerrainMoltenBasin.Basin basin = SkyTerrainMoltenBasin.makeBasin(random.nextLong(), x, z, radius, extent);
             if (canPlace(level, x, y, z, basin, caveFloor)) {

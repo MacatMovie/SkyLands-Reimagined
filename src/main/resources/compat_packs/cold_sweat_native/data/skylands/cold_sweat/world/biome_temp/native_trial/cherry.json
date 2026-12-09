@@ -1,0 +1,19 @@
+{
+  "required_mods": [
+    "skylands",
+    "cold_sweat"
+  ],
+  "biomes": [
+    "skylands:floating_cherry_grove_islands"
+  ],
+  "min_temp": 10,
+  "max_temp": 23,
+  "units": "C",
+  "is_offset": false,
+  "neoforge:conditions": [
+    {
+      "type": "skylands:cold_sweat_trial",
+      "profile": "always"
+    }
+  ]
+}

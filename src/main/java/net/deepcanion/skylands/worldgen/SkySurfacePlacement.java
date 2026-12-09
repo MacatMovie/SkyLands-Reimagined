@@ -17,7 +17,7 @@ public final class SkySurfacePlacement extends PlacementModifier {
     public static final MapCodec<SkySurfacePlacement> CODEC = MapCodec.unit(new SkySurfacePlacement());
     private static final TagKey<net.minecraft.world.level.block.Block> SURFACES=TagKey.create(Registries.BLOCK,ResourceLocation.fromNamespaceAndPath("skylands","procedural_island_surface"));
     @Override public Stream<BlockPos> getPositions(PlacementContext context, RandomSource random, BlockPos pos) {
-        for(int y=489;y>=300;y--) {
+        for(int y=VerticalLayout.at(489);y>=VerticalLayout.at(300);y--) {
             BlockPos at=new BlockPos(pos.getX(),y,pos.getZ());
             if(context.getLevel().getBlockState(at).is(SURFACES) && context.getLevel().getBlockState(at.above()).isAir())
                 return Stream.of(at.above());

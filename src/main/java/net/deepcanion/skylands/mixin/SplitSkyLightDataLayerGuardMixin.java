@@ -47,7 +47,7 @@ public abstract class SplitSkyLightDataLayerGuardMixin {
 
     @Unique
     private boolean skylands$enabledInThisStorage() {
-        if (!((Object) this instanceof SkyLightSectionStorage) || !SkyLandsSkyLight.splitMode()) {
+        if (!((Object) this instanceof SkyLightSectionStorage) || !SkyLandsSkyLight.vanillaSplitMode()) {
             return false;
         }
         LightChunkGetter getter = ((LightStorageAccess) this).skylands$getChunkSource();

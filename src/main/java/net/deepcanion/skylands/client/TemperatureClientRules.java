@@ -11,6 +11,12 @@ import net.neoforged.api.distmarker.OnlyIn;
 public final class TemperatureClientRules {
     private TemperatureClientRules() { }
 
+    public static boolean nativeColdSweatItem(String itemId) {
+        var player = Minecraft.getInstance().player;
+        return player != null && (player.getPersistentData().getInt(TemperatureSettingsPayload.CLIENT_NATIVE_ITEMS)
+                & net.deepcanion.skylands.effect.ColdSweatNativeTrial.itemBit(itemId)) != 0;
+    }
+
     public static boolean helmetsEnabled() {
         var player = Minecraft.getInstance().player;
         if (player != null && player.getPersistentData().contains(TemperatureSettingsPayload.CLIENT_HELMETS_ENABLED)) {

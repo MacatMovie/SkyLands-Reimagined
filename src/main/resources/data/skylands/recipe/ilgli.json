@@ -20,5 +20,10 @@
   "result": {
     "count": 2,
     "id": "skylands:islands_glider_design"
-  }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "skylands:glider_enabled"
+    }
+  ]
 }

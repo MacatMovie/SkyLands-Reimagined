@@ -94,7 +94,7 @@ final class SkyTerrainBasaltGeometry {
         if (island.lake() != null && island.lake().plateauClearance(sx, sz) < .88)
             return null;
         int top = highestRock(island, sx, sz);
-        if (top < SkyIslandShape.MIN_Y + 20) return null;
+        if (top < SkyIslandShape.minY() + 20) return null;
 
         int direction = -1, drop = 0;
         int start = random.nextInt(DIRECTIONS.length);
@@ -173,8 +173,8 @@ final class SkyTerrainBasaltGeometry {
             minZ = Math.min(minZ, (int) Math.floor(pz[i]));
             maxZ = Math.max(maxZ, (int) Math.ceil(pz[i]));
         }
-        int safeTop = Math.min(SkyIslandShape.MAX_Y, top);
-        return new Pillar(px, pz, Math.max(SkyIslandShape.MIN_Y, safeTop - length),
+        int safeTop = Math.min(SkyIslandShape.maxY(), top);
+        return new Pillar(px, pz, Math.max(SkyIslandShape.minY(), safeTop - length),
                 safeTop, minX, maxX, minZ, maxZ);
     }
 

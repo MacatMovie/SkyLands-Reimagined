@@ -47,6 +47,14 @@ import javax.annotation.Nullable;
 import java.util.EnumSet;
 
 public class IgneoRoboFelineEntity extends Monster implements RangedAttackMob, GeoEntity {
+    /** Conservative visual bounds for animated geometry; never changes the collision hitbox. */
+    @Override
+    public net.minecraft.world.phys.AABB getBoundingBoxForCulling() {
+        return super.getBoundingBoxForCulling().minmax(new net.minecraft.world.phys.AABB(
+                getX() - 5.5, getY() + (-1.5), getZ() - 5.5,
+                getX() + 5.5, getY() + 5.5, getZ() + 5.5));
+    }
+
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(IgneoRoboFelineEntity.class, EntityDataSerializers.BOOLEAN);
 	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(IgneoRoboFelineEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(IgneoRoboFelineEntity.class, EntityDataSerializers.STRING);

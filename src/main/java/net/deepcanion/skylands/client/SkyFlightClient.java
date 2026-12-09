@@ -7,7 +7,6 @@ import net.deepcanion.skylands.glider.GliderFlight;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -22,12 +21,31 @@ public final class SkyFlightClient {
     public static void tick(ClientTickEvent.Post event) {
         Minecraft client = Minecraft.getInstance();
         FlightAnimations.tick(client);
+        FreefallCamera.tick(client);
+        spawnStreaks(client);
         boolean down = FREEFALL.isDown();
         boolean pressed = down && !wasDown;
         wasDown = down;
         while (FREEFALL.consumeClick()) { /* Discard repeats and menu clicks. */ }
         if (pressed && client.screen == null && client.player != null && client.getConnection() != null)
             PacketDistributor.sendToServer(new FreefallPayload.Toggle());
+    }
+    private static void spawnStreaks(Minecraft client) {
+        var player = client.player;
+        if (client.isPaused() || !FreefallCamera.active(player)
+                || !net.deepcanion.skylands.config.CloudConfig.FREEFALL_STREAKS.get()) return;
+        double speed = Math.max(0, -player.getDeltaMovement().y);
+        if (speed < 0.25) return;
+        var random = player.getRandom();
+        int count = speed > FreefallFlight.NORMAL_SPEED ? 3 : 2;
+        for (int i = 0; i < count; i++) {
+            double angle = random.nextDouble() * Math.PI * 2;
+            double radius = 2.5 + random.nextDouble() * 9;
+            player.level().addParticle(net.deepcanion.skylands.registry.ModParticles.FAST.get(),
+                    player.getX() + Math.cos(angle) * radius,
+                    player.getY() - 3 - random.nextDouble() * 13,
+                    player.getZ() + Math.sin(angle) * radius, 0, 0.15 + speed * 0.6, 0);
+        }
     }
     public static void render(GuiGraphics graphics, net.minecraft.client.DeltaTracker delta) {
         Minecraft client = Minecraft.getInstance();
@@ -45,9 +63,6 @@ public final class SkyFlightClient {
                 graphics.blit(OVER, center + offsets[i], y, 0, 0, 16, 16, 16, 16);
 
         }
-        if (data.getBoolean(FreefallFlight.ACTIVE))
-            graphics.drawCenteredString(client.font, Component.translatable(player.isShiftKeyDown() ? "freefall.skylands.fast" : "freefall.skylands.active"),
-                    center, showStamina ? y - 23 : y - 11, 0xffffff);
     }
     private SkyFlightClient() { }
 }

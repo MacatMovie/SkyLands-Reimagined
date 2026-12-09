@@ -83,7 +83,7 @@ public final class SkyLavicSpikeSites {
                     break;
                 }
             }
-            if (!found || ay < SkyIslandShape.MIN_Y + 6 || ay > SkyIslandShape.MAX_Y - 6) continue;
+            if (!found || ay < SkyIslandShape.minY() + 6 || ay > SkyIslandShape.maxY() - 6) continue;
             if (distance < island.primaryRadius()*.30) continue;
 
             // Keep the first part embedded and the rest extending outward.
@@ -137,7 +137,7 @@ public final class SkyLavicSpikeSites {
             }
             // Prevent the rare giants from being abruptly cut off at the
             // SkyLands generation band's vertical limits.
-            if (minY < SkyIslandShape.MIN_Y + 2 || maxY > SkyIslandShape.MAX_Y - 2) continue;
+            if (minY < SkyIslandShape.minY() + 2 || maxY > SkyIslandShape.maxY() - 2) continue;
             result.add(new Spike(ox,oy,oz,seed,shape,minX,minY,minZ,maxX,maxY,maxZ,giant));
             if (giant) giantCount++;
         }

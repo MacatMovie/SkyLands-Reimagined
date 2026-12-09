@@ -8,7 +8,7 @@ exit /b
 :build
 pushd "%~dp0"
 if errorlevel 1 goto directory_error
-echo Sky Lands: Reimagined - NeoForge 1.21.1 - v0.9.5.1
+echo Sky Lands: Reimagined - NeoForge 1.21.1 - v0.9.6
 echo Runtime requires Lithostitched NeoForge 1.21.1 1.8.1 or newer within 1.8.
 echo Runtime also requires GeckoLib NeoForge 1.21.1 4.7.6 or newer within GeckoLib 4.
 echo Client runtime also requires Player Animator NeoForge 1.21.1 2.0.1 or newer within 2.x.
@@ -24,7 +24,7 @@ call "%gradle_command%" --no-daemon build
 set "build_result=%errorlevel%"
 echo.
 if "%build_result%"=="0" (
-    echo BUILD SUCCESSFUL. The mod JAR is dist\SkyLands-Reimagined-NeoForge-1.21.1-v0.9.5.1.jar.
+    echo BUILD SUCCESSFUL. The mod JAR is dist\SkyLands-Reimagined-NeoForge-1.21.1-v0.9.6.jar.
 ) else (
     echo BUILD FAILED with exit code %build_result%.
     echo Copy the error output above when reporting the failure.

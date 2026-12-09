@@ -1,0 +1,31 @@
+{
+  "required_mods": [
+    "skylands",
+    "cold_sweat"
+  ],
+  "type": "armor",
+  "item": {
+    "items": [
+      "skylands:frost_helmet"
+    ]
+  },
+  "insulation": {
+    "heat": 0,
+    "cold": 10
+  },
+  "attributes": {
+    "cold_sweat:freezing_point": [
+      {
+        "name": "skylands:frost_helmet_freezing_point",
+        "amount": -0.4,
+        "operation": "add_value"
+      }
+    ]
+  },
+  "neoforge:conditions": [
+    {
+      "type": "skylands:cold_sweat_trial",
+      "profile": "helmet"
+    }
+  ]
+}

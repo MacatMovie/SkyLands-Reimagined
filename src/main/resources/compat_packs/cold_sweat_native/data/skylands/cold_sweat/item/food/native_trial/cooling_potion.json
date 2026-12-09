@@ -1,0 +1,19 @@
+{
+  "required_mods": [
+    "skylands",
+    "cold_sweat"
+  ],
+  "item": {
+    "items": [
+      "skylands:cooling_potion"
+    ]
+  },
+  "temperature": -15,
+  "duration": 3600,
+  "neoforge:conditions": [
+    {
+      "type": "skylands:cold_sweat_trial",
+      "profile": "always"
+    }
+  ]
+}

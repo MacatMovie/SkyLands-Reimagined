@@ -1,5 +1,6 @@
 package net.deepcanion.skylands.mixin;
 
+import net.deepcanion.skylands.worldgen.VerticalLayout;
 import net.deepcanion.skylands.config.GameplayConfig;
 import net.deepcanion.skylands.registry.ModFluids;
 import net.deepcanion.skylands.worldgen.WaterfallLimitPolicy;
@@ -60,7 +61,7 @@ public abstract class HighSkyWaterfallMixin {
         // Fast rejection: ordinary low-altitude water never triggers a scan.
         // Count only FALLING, non-source blocks of this *same* liquid family.
         if (!WaterfallLimitPolicy.reachesSky(pos.getY(), limit,
-                GameplayConfig.WATERFALL_SKY_START_Y.get())) return;
+                VerticalLayout.at(GameplayConfig.WATERFALL_SKY_START_Y.get()))) return;
 
         BlockPos.MutableBlockPos cursor = pos.mutable();
         for (int i = 1; i < limit; i++) {

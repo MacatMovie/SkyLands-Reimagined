@@ -41,6 +41,13 @@ public final class SkyCactusSpeciesBlock extends Block {
         registerDefaultState(stateDefinition.any().setValue(PART, Part.TOP)
                 .setValue(FACING, Direction.NORTH).setValue(OPEN, true));
     }
+    private static final net.minecraft.world.phys.shapes.VoxelShape CONTACT_SHAPE = Block.box(1, 0, 1, 15, 15, 15);
+    @Override protected net.minecraft.world.phys.shapes.VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, net.minecraft.world.phys.shapes.CollisionContext context) {
+        return CONTACT_SHAPE;
+    }
+    @Override protected void entityInside(BlockState state, net.minecraft.world.level.Level level, BlockPos pos, net.minecraft.world.entity.Entity entity) {
+        if (!level.isClientSide()) entity.hurt(level.damageSources().cactus(), 1.0F);
+    }
     public boolean protectsCold() { return solero; }
     /** Both cacti switch on the same dawn/dusk threshold; Solero blooms
      * throughout the night, Lunero throughout the day. There is no dull

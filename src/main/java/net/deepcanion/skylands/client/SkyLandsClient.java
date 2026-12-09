@@ -121,11 +121,13 @@ public final class SkyLandsClient {
     @SubscribeEvent
     public static void keyMappings(net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent event) {
         event.register(SkyFlightClient.FREEFALL);
+        if (XaeroLayerClient.supported()) event.register(XaeroLayerClient.CYCLE);
     }
     @SubscribeEvent
     public static void guiLayers(net.neoforged.neoforge.client.event.RegisterGuiLayersEvent event) {
         event.registerAboveAll(SkyLands.id("heat_vignette"), ClientHeatOverlay::render);
         event.registerAboveAll(SkyLands.id("flight_hud"), SkyFlightClient::render);
+        event.registerAboveAll(SkyLands.id("cloud_staff_markers"), ClientCloudStaff::hud);
     }
     private SkyLandsClient() { }
 
@@ -135,6 +137,7 @@ public final class SkyLandsClient {
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(ClientClouds::tick);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(ClientSwampFireflies::tick);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(ClientCloudStaff::tick);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(ClientCloudStaff::render);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(ClientAmbientWind::tick);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(ClientHeatOverlay::tick);
         event.enqueueWork(() -> net.neoforged.fml.ModList.get().getModContainerById(SkyLands.MOD_ID)
@@ -143,6 +146,11 @@ public final class SkyLandsClient {
                         (mod, parent) -> new net.neoforged.neoforge.client.gui.ConfigurationScreen(mod, parent,
                                 (configParent, type, config, title) -> new SkyLandsConfigurationSection(configParent, type, config, title))));
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(SkyFlightClient::tick);
+        if (XaeroLayerClient.supported()) {
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(XaeroLayerClient::tick);
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(XaeroLayerClient::screenInit);
+        }
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(FreefallCamera::fov);
         event.enqueueWork(() -> net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(
             net.deepcanion.skylands.registry.ModFluids.MOLTEN_METAL.get(), net.minecraft.client.renderer.RenderType.translucent()));
         event.enqueueWork(() -> net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(
@@ -158,6 +166,6 @@ public final class SkyLandsClient {
                 net.deepcanion.skylands.registry.ModItems.GLIDER.get(), SkyLands.id("glider_grounded"),
                 (net.minecraft.client.renderer.item.ItemPropertyFunction) (stack, level, entity, seed) ->
                         entity instanceof net.minecraft.world.entity.player.Player && entity.onGround() ? 1F : 0F));
-        SkyLands.LOGGER.info("[Sky Lands] Unofficial Port v0.9.4 client setup complete.");
+        SkyLands.LOGGER.info("[Sky Lands: Reimagined] v0.9.6 client setup complete.");
     }
 }

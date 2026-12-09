@@ -14,8 +14,8 @@ import java.util.Map;
  */
 public final class SkyIslandShape {
     public static final int GRID = 144;
-    public static final int MIN_Y = 270;
-    public static final int MAX_Y = 510;
+    public static int minY() { return VerticalLayout.minIslandY(); }
+    public static int maxY() { return VerticalLayout.maxIslandY(); }
 
     private SkyIslandShape() { }
 
@@ -40,7 +40,7 @@ public final class SkyIslandShape {
     // immutable geometry. The seed and theme are part of the key, so different
     // worlds and biomes never share shapes, and no Level/Chunk references remain.
     private record SiteCacheKey(long seed, int gridX, int gridZ, String theme,
-                                boolean surfaceCaves, int caveFrequency) { }
+                                boolean surfaceCaves, int caveFrequency, int offset) { }
     /** Worldgen-only knobs. Snapshot in the cache key; settings can change at a world restart. */
     private record SurfaceCaveSettings(boolean enabled, int frequency) { }
     private static volatile SurfaceCaveSettings surfaceCaveSettings = new SurfaceCaveSettings(true, 100);
@@ -62,7 +62,7 @@ public final class SkyIslandShape {
     public static List<Island> sites(long worldSeed, int gridX, int gridZ, String theme) {
         SurfaceCaveSettings settings = surfaceCaveSettings;
         SiteCacheKey cacheKey = new SiteCacheKey(worldSeed, gridX, gridZ, theme,
-                settings.enabled(), settings.frequency());
+                settings.enabled(), settings.frequency(), VerticalLayout.offset());
         var cache = SITE_CACHE.get();
         List<Island> cached = cache.get(cacheKey);
         if (cached != null) return cached;
@@ -78,7 +78,7 @@ public final class SkyIslandShape {
         if (unit(key, 1) < 0.20) return List.of();
         int x = siteX(worldSeed, gridX, gridZ);
         int z = siteZ(worldSeed, gridX, gridZ);
-        int y = 356 + (int) (unit(key, 4) * 62);
+        int y = VerticalLayout.at(356) + (int) (unit(key, 4) * 62);
         double radius = 43 + unit(key, 5) * 37;
         ArrayList<Island> result = new ArrayList<>(5);
         Island main = create(x, y, z, radius, key, profile(theme, key), theme, true, worldSeed, caveFrequency);
@@ -145,7 +145,7 @@ public final class SkyIslandShape {
             case "glaciated" -> 48;
             default -> 44;
         };
-        return Math.max(MIN_Y+38,Math.min(desiredCentre,MAX_Y-reserve));
+        return Math.max(minY()+38,Math.min(desiredCentre,maxY()-reserve));
     }
 
     private static Island create(int x, int y, int z, double radius, long key, Profile profile,
@@ -411,7 +411,7 @@ public final class SkyIslandShape {
             minX = left; maxX = right; minZ = near; maxZ = far;
             // Highlands can rise above the old lobe top; bound the extra cap
             // conservatively, without enlarging the island's X/Z footprint.
-            minY = Math.max(MIN_Y, bottom); maxY = Math.min(MAX_Y, top + (arid ? 48 : lavic ? 20 : 0) + (glaciated ? 18 : 0));
+            minY = Math.max(SkyIslandShape.minY(), bottom); maxY = Math.min(SkyIslandShape.maxY(), top + (arid ? 48 : lavic ? 20 : 0) + (glaciated ? 18 : 0));
         }
         public Profile profile() { return profile; }
         public Lake lake() { return lake; }
@@ -811,8 +811,8 @@ public final class SkyIslandShape {
             double t=(y-liquidY)/height;
             double bulge=.29*Math.sin(Math.PI*t);
             double upperTaper=.13*t*t;
-            double ribs=.060*Math.sin(y*.77+wallPhase)
-                    +.043*Math.sin(y*1.46-wallPhase*.83);
+            double ribs=.060*Math.sin((y-VerticalLayout.offset())*.77+wallPhase)
+                    +.043*Math.sin((y-VerticalLayout.offset())*1.46-wallPhase*.83);
             return distance<1.0+bulge-upperTaper+ribs;
         }
     }
@@ -859,9 +859,9 @@ public final class SkyIslandShape {
                 int shore=sampledLake.waterY();
                 double blend=sampledLake.blend();
                 double coarse=SkyIslandNoise.noise2(x*.115,z*.115,0x149ac3L ^
-                        ((long)sampledLake.waterY()*0x9e3779b97f4a7c15L));
+                        ((long)(sampledLake.waterY()-VerticalLayout.offset())*0x9e3779b97f4a7c15L));
                 double fine=SkyIslandNoise.noise2(x*.28,z*.28,0x6de1acL ^
-                        ((long)sampledLake.waterY()*0x94d049bb133111ebL));
+                        ((long)(sampledLake.waterY()-VerticalLayout.offset())*0x94d049bb133111ebL));
                 // Keep immediate waterfront dry and flat, while nearby outer
                 // banks rise/fall by individual blocks and reconnect to hills.
                 int uneven=(int)Math.round((coarse*1.4+fine*.75)
@@ -1094,17 +1094,17 @@ public final class SkyIslandShape {
             // of the ellipsoidal profile. Deep flutes interrupt the smooth bowl.
             double shell=1-(below ? radial : surfaceRadial)-Math.pow(norm,below ? 1.65 : power);
             if(below) shell += down * (.44*undersideWarp + .14*strata);
-            double ribs=.040*Math.sin(y*.17 + x*.081 + z*.046 + (key&1023)*.015)
-                +.030*Math.sin(y*.39-x*.13+z*.094);
-            double ledge=below ? down*.07*Math.sin(y*.43+strata*5) : 0;
+            double ribs=.040*Math.sin((y-VerticalLayout.offset())*.17 + x*.081 + z*.046 + (key&1023)*.015)
+                +.030*Math.sin((y-VerticalLayout.offset())*.39-x*.13+z*.094);
+            double ledge=below ? down*.07*Math.sin((y-VerticalLayout.offset())*.43+strata*5) : 0;
             double near=shell+ribs+ledge - (below ? down*.52*horizontalGouge : 0);
             if (near> .61 || near<-.62) return near;
             // Multi-frequency warped carving only in the uncertain shell.
             // The lower-half noise forms negative concavities and broken strata,
             // not merely tiny bumps added to a smooth ellipsoid.
-            double broad=SkyIslandNoise.noise3(x*.044,y*.052,z*.044,key^0x1b9e3cL);
-            double detail=SkyIslandNoise.noise3(x*.112,y*.123,z*.112,key^0x8c21feL);
-            double micro=SkyIslandNoise.noise3(x*.244,y*.257,z*.244,key^0x79a3ecL);
+            double broad=SkyIslandNoise.noise3(x*.044,(y-VerticalLayout.offset())*.052,z*.044,key^0x1b9e3cL);
+            double detail=SkyIslandNoise.noise3(x*.112,(y-VerticalLayout.offset())*.123,z*.112,key^0x8c21feL);
+            double micro=SkyIslandNoise.noise3(x*.244,(y-VerticalLayout.offset())*.257,z*.244,key^0x79a3ecL);
             double strength=profile==Profile.CRAG || profile==Profile.FRACTURED ? 1.30 : 1.0;
             if (!below) strength *= 1.0 - .33 * plateauStrength;
             if (!below) strength *= 1.0 - .69 * duneStrength + .35 * rockyStrength;
@@ -1114,7 +1114,7 @@ public final class SkyIslandShape {
             if (below) {
                 // A narrow warped ridged field removes chunks from underside cliffs.
                 double scar=Math.abs(SkyIslandNoise.noise3(
-                    x*.063+broad*.19,y*.057,z*.063-broad*.19,key^0x10ad2eL));
+                    x*.063+broad*.19,(y-VerticalLayout.offset())*.057,z*.063-broad*.19,key^0x10ad2eL));
                 double cut=Math.max(0, .17-scar)/.17;
                 warped -= down * .50 * cut;
                 warped += down*.07*Math.abs(detail);
@@ -1157,8 +1157,8 @@ public final class SkyIslandShape {
                 +(crossAxis*crossAxis)/(r*r*.58));
             double shell=1-radial;
             if(shell> .22 || shell<-.30) return shell;
-            double n=SkyIslandNoise.noise3(x*.112,y*.105,z*.112,key^0x5c193L);
-            return shell + .19*n+.07*Math.sin(y*.40+x*.18+z*.15);
+            double n=SkyIslandNoise.noise3(x*.112,(y-VerticalLayout.offset())*.105,z*.112,key^0x5c193L);
+            return shell + .19*n+.07*Math.sin((y-VerticalLayout.offset())*.40+x*.18+z*.15);
         }
     }
 
@@ -1173,7 +1173,7 @@ public final class SkyIslandShape {
             double dx=wx-x,dz=wz-z;
             if (Math.abs(dx)>rx+rz+4 || Math.abs(dz)>rx+rz+4 || Math.abs(wy-y)>ry+4) return false;
             double px=(cos*dx+sin*dz)/rx, pz=(-sin*dx+cos*dz)/rz,py=(wy-y)/ry;
-            double n=.085*SkyIslandNoise.noise3(wx*.105,wy*.108,wz*.105,phase);
+            double n=.085*SkyIslandNoise.noise3(wx*.105,(wy-VerticalLayout.offset())*.108,wz*.105,phase);
             return px*px+py*py+pz*pz<1+n;
         }
     }

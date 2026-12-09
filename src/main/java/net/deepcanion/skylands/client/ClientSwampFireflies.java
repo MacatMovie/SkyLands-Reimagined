@@ -8,6 +8,7 @@ import net.deepcanion.skylands.registry.ModParticles;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
@@ -48,10 +49,6 @@ public final class ClientSwampFireflies {
             outerBushes.clear();
         }
         if (level == null || mc.player == null || mc.isPaused()) return;
-        // Sky islands can report full skylight and a false vanilla night flag even at midnight.
-        // Use the actual world clock for nighttime; retain low-light daytime spawning.
-        if (!SkyTemperatures.isNight(level.getDayTime())
-                && level.getMaxLocalRawBrightness(mc.player.blockPosition()) > 9) return;
         ticks++;
         if (ticks % EMISSION_INTERVAL != 0) return;
 
@@ -91,6 +88,7 @@ public final class ClientSwampFireflies {
             BlockState state = level.getBlockState(bush);
             if (!state.is(ModBlocks.SWAMP_BUSH.get())
                     || state.getValue(DoublePlantBlock.HALF) != DoubleBlockHalf.LOWER) continue;
+            if (!darkEnough(level, bush.above())) continue;
 
             // Nearby foliage can fill a candidate spawn point. Retry locally,
             // but never multiply the number of fireflies emitted by one bush.
@@ -100,7 +98,7 @@ public final class ClientSwampFireflies {
                 double z = bush.getZ() + 0.5D + (level.random.nextDouble() - 0.5D) * 5.0D;
                 BlockPos at = BlockPos.containing(x, y, z);
                 if (level.isOutsideBuildHeight(at) || !level.hasChunkAt(at)
-                        || !level.getBlockState(at).isAir()) continue;
+                        || !level.getBlockState(at).isAir() || !darkEnough(level, at)) continue;
                 // Create particles client-side to avoid the short distance
                 // cutoff of the regular level.addParticle path.
                 if (mc.particleEngine.createParticle(ModParticles.FIREFLY.get(), x, y, z, 0, 0, 0) != null) {
@@ -120,40 +118,27 @@ public final class ClientSwampFireflies {
         return dx * dx + dy * dy + dz * dz > 100L;
     }
 
+    /** Use block light even at night; the world clock avoids split-skylight false daylight. */
+    private static boolean darkEnough(ClientLevel level, BlockPos pos) {
+        if (level.isOutsideBuildHeight(pos) || !level.hasChunkAt(pos)) return false;
+        if (level.getBrightness(LightLayer.BLOCK, pos) > 9) return false;
+        return SkyTemperatures.isNight(level.getDayTime())
+                || level.getBrightness(LightLayer.SKY, pos) <= 9;
+    }
+
     private static void scanBushes(ClientLevel level, BlockPos origin) {
         nearbyBushes.clear();
         outerBushes.clear();
-        // Scan loaded world blocks directly, as in the known-working firefly build.
-        // A moderate radius and scan throttle avoid excessive client work.
-        int nearFound = 0;
-        int outerFound = 0;
-        int radiusSquared = SEARCH_RADIUS * SEARCH_RADIUS;
-        int nearRadiusSquared = NEAR_RADIUS * NEAR_RADIUS;
-        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
-        for (int dx = -SEARCH_RADIUS; dx <= SEARCH_RADIUS; ++dx) {
-            int x = origin.getX() + dx;
-            for (int dz = -SEARCH_RADIUS; dz <= SEARCH_RADIUS; ++dz) {
-                int distanceSquared = dx * dx + dz * dz;
-                if (distanceSquared > radiusSquared) continue;
-                int z = origin.getZ() + dz;
-                // Avoid loading chunks as a side effect of a client particle scan.
-                if (!level.hasChunk(x >> 4, z >> 4)) continue;
-                for (int dy = -VERTICAL_RADIUS; dy <= VERTICAL_RADIUS; ++dy) {
-                    cursor.set(x, origin.getY() + dy, z);
-                    if (level.isOutsideBuildHeight(cursor)) continue;
-                    BlockState state = level.getBlockState(cursor);
-                    if (!state.is(ModBlocks.SWAMP_BUSH.get())
-                            || state.getValue(DoublePlantBlock.HALF) != DoubleBlockHalf.LOWER) continue;
-                    if (distanceSquared <= nearRadiusSquared) {
-                        ++nearFound;
-                        cacheBush(nearbyBushes, cursor, nearFound, level);
-                    } else {
-                        ++outerFound;
-                        cacheBush(outerBushes, cursor, outerFound, level);
-                    }
-                }
-            }
-        }
+        int[] seen = new int[2];
+        NearbyBlockScanner.scan(level, origin, SEARCH_RADIUS, VERTICAL_RADIUS,
+                state -> state.is(ModBlocks.SWAMP_BUSH.get())
+                        && state.getValue(DoublePlantBlock.HALF) == DoubleBlockHalf.LOWER,
+                pos -> {
+                    int dx = pos.getX() - origin.getX(), dz = pos.getZ() - origin.getZ();
+                    boolean near = dx * dx + dz * dz <= NEAR_RADIUS * NEAR_RADIUS;
+                    if (near) cacheBush(nearbyBushes, pos, ++seen[0], level);
+                    else cacheBush(outerBushes, pos, ++seen[1], level);
+                });
     }
 
     private static void cacheBush(List<BlockPos> cache, BlockPos pos, int seen, ClientLevel level) {

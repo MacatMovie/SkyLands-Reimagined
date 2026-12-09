@@ -57,7 +57,7 @@ public final class ConfigurableIslandStructure extends Structure {
                 if (base.equals("golden_archipelago") || base.equals("glaciated_archipelago")
                         || base.equals("arid_archipelago")) {
                     var skyBiome = context.biomeSource().getNoiseBiome(QuartPos.fromBlock(pos.getX()),
-                            QuartPos.fromBlock(350), QuartPos.fromBlock(pos.getZ()), context.randomState().sampler());
+                            QuartPos.fromBlock(VerticalLayout.sampleY()), QuartPos.fromBlock(pos.getZ()), context.randomState().sampler());
                     if (IslandDensity.isSkyBiome(skyBiome) == outside) return false;
                 }
             }
@@ -84,7 +84,7 @@ public final class ConfigurableIslandStructure extends Structure {
             // and archipelagos placed near the same altitude as sky terrain.
             // Probe the starting island's actual rock-bearing envelope instead;
             // unrelated large structures retain the original broad protection.
-            if (pos.getY() >= 265) {
+            if (pos.getY() >= VerticalLayout.at(265)) {
                 int radius = 64;
                 int bottom = pos.getY() - 35;
                 int top = pos.getY() + 75;

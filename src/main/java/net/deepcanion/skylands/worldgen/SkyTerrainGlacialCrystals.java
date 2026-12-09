@@ -148,7 +148,7 @@ final class SkyTerrainGlacialCrystals {
             int zmin=Math.max(chunkZ,(int)Math.floor(layerZ-reach));
             int zmax=Math.min(chunkZ+15,(int)Math.ceil(layerZ+reach));
             int y=(int)Math.round(cy+dy);
-            if(y<=SkyIslandShape.MIN_Y || y>=level.getMaxBuildHeight()-1)continue;
+            if(y<=SkyIslandShape.minY() || y>=level.getMaxBuildHeight()-1)continue;
             for(int x=xmin;x<=xmax;x++)for(int z=zmin;z<=zmax;z++) {
                 double dx=x-layerX,dz=z-layerZ;
                 double u=dx*cosine+dz*sine;
@@ -222,8 +222,8 @@ final class SkyTerrainGlacialCrystals {
                     double dx=x-cx,dz=z-cz;
                     double horizontal=dx*dx+dz*dz;
                     if(horizontal>outer*outer)continue;
-                    int y0=Math.max(SkyIslandShape.MIN_Y+1,(int)Math.floor(cy-reach));
-                    int y1=Math.min(SkyIslandShape.MAX_Y-1,(int)Math.ceil(cy+reach));
+                    int y0=Math.max(SkyIslandShape.minY()+1,(int)Math.floor(cy-reach));
+                    int y1=Math.min(SkyIslandShape.maxY()-1,(int)Math.ceil(cy+reach));
                     for(int y=y0;y<=y1;y++) {
                         double dist=horizontal+(y-cy)*(y-cy);
                         if(dist>outer*outer)continue;
@@ -265,7 +265,7 @@ final class SkyTerrainGlacialCrystals {
 
     private static boolean put(WorldGenLevel level,BlockPos.MutableBlockPos pos,
                                int x,int y,int z,long salt) {
-        if(y<=SkyIslandShape.MIN_Y || y>=level.getMaxBuildHeight()-1)return false;
+        if(y<=SkyIslandShape.minY() || y>=level.getMaxBuildHeight()-1)return false;
         pos.set(x,y,z);
         // Ice is placed only into empty air. Existing terrain, snow, trees,
         // structures and water are never replaced by this pass.

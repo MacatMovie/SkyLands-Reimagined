@@ -6,7 +6,7 @@ plugins {
 version = mod_version
 group = mod_group_id
 base { archivesName = "SkyLands-Reimagined-NeoForge-${minecraft_version}" }
-// The requested release filename is used by both build/libs and dist.
+// A single release JAR; height profiles are selected per world at runtime.
 tasks.named('jar', Jar).configure {
     archiveFileName = "SkyLands-Reimagined-NeoForge-${minecraft_version}-v${mod_version}.jar"
 }
@@ -73,6 +73,8 @@ tasks.named('processResources', ProcessResources).configure {
                     loader_version_range: loader_version_range]
     inputs.properties(metadata)
     filesMatching('META-INF/neoforge.mods.toml') { expand(metadata) }
+    // Manifest is consumed by the registry loader, not a build-time profile.
+
 }
 
 tasks.withType(JavaCompile).configureEach {

@@ -81,14 +81,14 @@ final class SkyTemplateIslandHeights {
         }
         if (nearestDist > 340*340) {
             return switch (theme) {
-                case "arid" -> 438;
-                case "glaciated", "cherry" -> 433;
-                case "swamp" -> 428;
-                default -> 420;
+                case "arid" -> VerticalLayout.at(438);
+                case "glaciated", "cherry" -> VerticalLayout.at(433);
+                case "swamp" -> VerticalLayout.at(428);
+                default -> VerticalLayout.at(420);
             };
         }
         var islands=SkyIslandShape.sites(seed,nearestX,nearestZ,theme);
-        if(islands.isEmpty()) return 425;
+        if(islands.isEmpty()) return VerticalLayout.at(425);
         var nearest=islands.get(0);
         int sx=(int)Math.round(nearest.centerX()), sz=(int)Math.round(nearest.centerZ());
         var column=nearest.column(sx,sz);
@@ -145,9 +145,9 @@ final class SkyTemplateIslandHeights {
         int desiredSurface=reference+variation;
         int candidateY=desiredSurface-surface-offsetY;
         // Template bounds—not its surface—must fit the build range.
-        int min= Math.max(worldMinY+2-offsetY,SkyIslandShape.MIN_Y-45-offsetY);
+        int min= Math.max(worldMinY+2-offsetY,SkyIslandShape.minY()-45-offsetY);
         int max= Math.min(worldMaxY-2-templateHeight-offsetY,
-                SkyIslandShape.MAX_Y-templateHeight-offsetY);
+                SkyIslandShape.maxY()-templateHeight-offsetY);
         return Math.max(min,Math.min(max,candidateY));
     }
 }

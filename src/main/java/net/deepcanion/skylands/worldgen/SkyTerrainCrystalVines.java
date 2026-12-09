@@ -39,7 +39,7 @@ final class SkyTerrainCrystalVines {
             int sx=SkyIslandShape.siteX(seed,gx,gz),sz=SkyIslandShape.siteZ(seed,gx,gz);
             if(sx<chunkX-205||sx>chunkX+220||sz<chunkZ-205||sz>chunkZ+220)continue;
             Holder<Biome> biome=biomes.getNoiseBiome(QuartPos.fromBlock(sx),
-                    QuartPos.fromBlock(350),QuartPos.fromBlock(sz),sampler);
+                    QuartPos.fromBlock(VerticalLayout.sampleY()),QuartPos.fromBlock(sz),sampler);
             String theme=biome.unwrapKey().map(k -> k.location().equals(
                     SkyLands.id("floating_glaciated_islands"))?"glaciated"
                     :k.location().equals(SkyLands.id("floating_swamp_islands"))?"swamp":null).orElse(null);
@@ -102,7 +102,7 @@ final class SkyTerrainCrystalVines {
     }
     private static boolean local(BlockPos p,int cx,int cz) {
         return p.getX()>=cx&&p.getX()<cx+16&&p.getZ()>=cz&&p.getZ()<cz+16
-                &&p.getY()>SkyIslandShape.MIN_Y&&p.getY()<SkyIslandShape.MAX_Y;
+                &&p.getY()>SkyIslandShape.minY()&&p.getY()<SkyIslandShape.maxY();
     }
     private static double unit(long h) {
         h=(h^(h>>>33))*0xff51afd7ed558ccdL;

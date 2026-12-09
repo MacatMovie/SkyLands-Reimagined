@@ -42,11 +42,11 @@ final class SkyTerrainLavicVolcanoes {
                 var lake = column.lake();
                 if (lake != null && lake.water()) continue;
                 int base = -1;
-                for (int y = Math.min(island.maxY(), SkyIslandShape.MAX_Y-14);
+                for (int y = Math.min(island.maxY(), SkyIslandShape.maxY()-14);
                          y >= island.minY(); y--) {
                     if (column.solid(y) && !column.solid(y+1)) { base=y; break; }
                 }
-                if (base < 0 || base + 13 > SkyIslandShape.MAX_Y) continue;
+                if (base < 0 || base + 13 > SkyIslandShape.maxY()) continue;
                 int height = 5 + (int)(5 * SkyTerrainPatterns.unit(
                         SkyTerrainPatterns.mix(h, 5, 0, 0, 0x7216fL)));
                 double notch = Math.PI * 2 * SkyTerrainPatterns.unit(
@@ -69,9 +69,9 @@ final class SkyTerrainLavicVolcanoes {
                         if (d < crater) top = lip;
                         else if (d < crater + 1.55) top = Math.max(top,lip+1);
                         if (spill && d < crater + 3.0) top = Math.min(top,lip);
-                        int bottom = Math.max(base-2,SkyIslandShape.MIN_Y);
+                        int bottom = Math.max(base-2,SkyIslandShape.minY());
                         for (int y=bottom;y<=top;y++) {
-                            if(y<SkyIslandShape.MIN_Y || y>SkyIslandShape.MAX_Y)continue;
+                            if(y<SkyIslandShape.minY() || y>SkyIslandShape.maxY())continue;
                             pos.set(x,y,z);
                             if (!level.ensureCanWrite(pos)) continue;
                             BlockState old = level.getBlockState(pos);

@@ -1,0 +1,8 @@
+{
+  "parent": "block/cross",
+  "textures": {
+    "cross": "skylands:block/pale_celestium_antenna_float_tip",
+    "particle": "skylands:block/pale_celestium_antenna_float_tip"
+  },
+  "render_type": "cutout"
+}

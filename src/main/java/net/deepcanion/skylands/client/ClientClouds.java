@@ -47,10 +47,10 @@ public final class ClientClouds {
         boolean outsideEnabled = CloudConfig.OUTSIDE_CLOUDS.get();
         int distance = CloudConfig.CLOUD_DISTANCE.get();
         int maximum = CloudConfig.MAX_CLOUD_PARTICLES.get();
-        int skyMin = Math.min(CloudConfig.SKY_CLOUD_MIN_Y.get(), CloudConfig.SKY_CLOUD_MAX_Y.get());
-        int skyMax = Math.max(CloudConfig.SKY_CLOUD_MIN_Y.get(), CloudConfig.SKY_CLOUD_MAX_Y.get());
-        int outsideMin = Math.min(CloudConfig.OUTSIDE_CLOUD_MIN_Y.get(), CloudConfig.OUTSIDE_CLOUD_MAX_Y.get());
-        int outsideMax = Math.max(CloudConfig.OUTSIDE_CLOUD_MIN_Y.get(), CloudConfig.OUTSIDE_CLOUD_MAX_Y.get());
+        int skyMin = Math.min(CloudConfig.SKY_CLOUD_MIN_Y.get(), CloudConfig.SKY_CLOUD_MAX_Y.get()) + net.deepcanion.skylands.worldgen.VerticalLayout.offset();
+        int skyMax = Math.max(CloudConfig.SKY_CLOUD_MIN_Y.get(), CloudConfig.SKY_CLOUD_MAX_Y.get()) + net.deepcanion.skylands.worldgen.VerticalLayout.offset();
+        int outsideMin = Math.min(CloudConfig.OUTSIDE_CLOUD_MIN_Y.get(), CloudConfig.OUTSIDE_CLOUD_MAX_Y.get()) + net.deepcanion.skylands.worldgen.VerticalLayout.offset();
+        int outsideMax = Math.max(CloudConfig.OUTSIDE_CLOUD_MIN_Y.get(), CloudConfig.OUTSIDE_CLOUD_MAX_Y.get()) + net.deepcanion.skylands.worldgen.VerticalLayout.offset();
         double px = client.player.getX(), pz = client.player.getZ();
         long now = level.getGameTime();
         Iterator<CloudBarrier3Particle> iterator = CLOUDS.iterator();

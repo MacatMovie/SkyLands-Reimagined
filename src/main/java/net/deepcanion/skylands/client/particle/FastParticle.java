@@ -37,13 +37,20 @@ public class FastParticle extends TextureSheetParticle {
 		this.spriteSet = spriteSet;
 		this.setSize(0.4f, 0.4f);
 		this.quadSize *= 3f;
-		this.lifetime = (int) Math.max(1, 23 + (this.random.nextInt(60) - 30));
+		this.lifetime = 10 + this.random.nextInt(9);
 		this.gravity = 0f;
-		this.hasPhysics = true;
+		this.hasPhysics = false;
+		this.friction = 1.0F;
 		this.xd = vx * 1;
 		this.yd = vy * 1;
 		this.zd = vz * 1;
 		this.pickSprite(spriteSet);
+	}
+
+	@Override
+	public FacingCameraMode getFacingCameraMode() {
+		// Y-only billboard: vertical world-space streaks at every camera pitch.
+		return FacingCameraMode.LOOKAT_Y;
 	}
 
 	@Override
@@ -54,5 +61,6 @@ public class FastParticle extends TextureSheetParticle {
 	@Override
 	public void tick() {
 		super.tick();
+		this.alpha = Math.max(0.0F, Math.min(1.0F, Math.min(age / 2.0F, (lifetime - age) / 4.0F)));
 	}
 }

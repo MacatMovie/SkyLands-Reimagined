@@ -44,8 +44,8 @@ final class SkyTerrainGlacialStreams {
 
     private static boolean tryStream(WorldGenLevel level,RandomSource rng,int cx,int cz) {
         int x0=cx+7+rng.nextInt(3), z0=cz+7+rng.nextInt(3);
-        int height=SkyTerrainPonds.findSurface(level,x0,z0,true,SkyIslandShape.MAX_Y);
-        if(height<SkyIslandShape.MIN_Y+6)return false;
+        int height=SkyTerrainPonds.findSurface(level,x0,z0,true,SkyIslandShape.maxY());
+        if(height<SkyIslandShape.minY()+6)return false;
         Direction flow=Direction.from2DDataValue(rng.nextInt(4));
         Direction side=flow.getClockWise();
         double phase=rng.nextDouble()*Math.PI*2;
@@ -89,8 +89,8 @@ final class SkyTerrainGlacialStreams {
 
     private static boolean tryWaterfall(WorldGenLevel level,RandomSource rng,int cx,int cz) {
         int x=cx+3+rng.nextInt(10), z=cz+3+rng.nextInt(10);
-        int y=SkyTerrainPonds.findSurface(level,x,z,true,SkyIslandShape.MAX_Y);
-        if(y<SkyIslandShape.MIN_Y+15)return false;
+        int y=SkyTerrainPonds.findSurface(level,x,z,true,SkyIslandShape.maxY());
+        if(y<SkyIslandShape.minY()+15)return false;
         BlockPos p=new BlockPos(x,y,z);
         if(!natural(level.getBlockState(p.below()))
                 || !natural(level.getBlockState(p.below(2))))return false;

@@ -1,5 +1,6 @@
 package net.deepcanion.skylands.item;
 
+import net.deepcanion.skylands.effect.ColdSweatNativeTrial;
 import net.deepcanion.skylands.registry.ModEffects;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
@@ -30,4 +31,8 @@ public final class CoolingPotionItem extends Item {
             player.drop(bottle, false);
         return result;
     }
+    @Override public FoodProperties getFoodProperties(ItemStack stack, LivingEntity entity) {
+        return ColdSweatNativeTrial.food(super.getFoodProperties(stack, entity), entity, "cooling_potion");
+    }
+
 }

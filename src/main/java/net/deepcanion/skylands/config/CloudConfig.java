@@ -19,6 +19,19 @@ public final class CloudConfig {
 
     public static final ModConfigSpec.BooleanValue HIGH_ALTITUDE_WIND;
 
+    public static final ModConfigSpec.BooleanValue SMOOTH_FLIGHT_ANIMATIONS;
+    public static final ModConfigSpec.BooleanValue FREEFALL_FOV;
+    public static final ModConfigSpec.DoubleValue FREEFALL_FOV_DEGREES;
+    public static final ModConfigSpec.DoubleValue DIVING_FOV_DEGREES;
+    public static final ModConfigSpec.BooleanValue FREEFALL_THIRD_PERSON;
+    public static final ModConfigSpec.BooleanValue FREEFALL_STREAKS;
+
+    public static final ModConfigSpec.EnumValue<net.deepcanion.skylands.client.XaeroLayerMode> XAERO_MAP_MODE;
+    public static final ModConfigSpec.BooleanValue XAERO_MAP_ENABLED;
+    public static final ModConfigSpec.BooleanValue XAERO_OVERLAY_ENABLED;
+    public static final ModConfigSpec.IntValue XAERO_OVERLAY_OPACITY;
+    public static final ModConfigSpec.BooleanValue XAERO_OVERLAY_DARK;
+
     static {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
         builder.push("clouds");
@@ -46,6 +59,32 @@ public final class CloudConfig {
         builder.push("ambientEffects");
         HIGH_ALTITUDE_WIND = builder.comment("Show the original lightweight wind streaks above Y=195 in the Overworld. Disable if you prefer another mod's wind visuals.")
                 .translation("skylands.configuration.highAltitudeWind").define("highAltitudeWind", true);
+        builder.pop();
+        builder.translation("skylands.configuration.freefallVisuals").push("freefallVisuals");
+        SMOOTH_FLIGHT_ANIMATIONS = builder.comment("Blend freefall, dive, glider and normal poses over six ticks.")
+                .translation("skylands.configuration.smoothFlightAnimations").define("smoothFlightAnimations", true);
+        FREEFALL_FOV = builder.comment("Smooth speed-dependent FOV effects during freefall. Respects Minecraft FOV Effects.")
+                .translation("skylands.configuration.freefallFov").define("freefallFov", true);
+        FREEFALL_FOV_DEGREES = builder.comment("Maximum additional FOV degrees at normal freefall speed.")
+                .translation("skylands.configuration.freefallFovDegrees").defineInRange("freefallFovDegrees", 5.0, 0.0, 20.0);
+        DIVING_FOV_DEGREES = builder.comment("Maximum additional FOV degrees at diving speed.")
+                .translation("skylands.configuration.divingFovDegrees").defineInRange("divingFovDegrees", 10.0, 0.0, 30.0);
+        FREEFALL_THIRD_PERSON = builder.comment("Optionally switch to third-person back when entering freefall from first person. Restore on exit unless manually changed.")
+                .translation("skylands.configuration.freefallThirdPerson").define("freefallThirdPerson", false);
+        FREEFALL_STREAKS = builder.comment("Show vertical wind streaks while freefalling.")
+                .translation("skylands.configuration.freefallStreaks").define("freefallStreaks", true);
+        builder.pop();
+        builder.translation("skylands.configuration.xaeroMaps").push("xaeroMaps");
+        XAERO_MAP_ENABLED = builder.comment("Enable Sky Lands map layers in singleplayer Overworlds when Xaero mapping hooks are compatible. Remote multiplayer is not supported. Disable for original Xaero behavior.")
+                .translation("skylands.configuration.xaeroMapEnabled").define("enabled", true);
+        XAERO_MAP_MODE = builder.comment("SURFACE hides floating islands; SKY shows full-color islands above faded ground; AUTOMATIC switches with altitude. Old COMBINED config values reset to the default. Session changes use the world map button or keybind.")
+                .translation("skylands.configuration.xaeroMapMode").defineEnum("defaultLayer", net.deepcanion.skylands.client.XaeroLayerMode.AUTOMATIC);
+        XAERO_OVERLAY_ENABLED = builder.comment("Fade surface terrain in the Sky Lands map layer on both Xaero maps. Disabling only the overlay keeps map layer switching enabled.")
+                .translation("skylands.configuration.xaeroOverlayEnabled").define("overlayEnabled", true);
+        XAERO_OVERLAY_OPACITY = builder.comment("Opacity of the surface overlay, in percent. 1 = subtle, 100 = solid gray. The original appearance is 60.")
+                .translation("skylands.configuration.xaeroOverlayOpacity").defineInRange("overlayOpacity", 60, 1, 100);
+        XAERO_OVERLAY_DARK = builder.comment("Use dark gray (#303030) instead of light gray (#E0E0E0) for the surface overlay.")
+                .translation("skylands.configuration.xaeroOverlayDark").define("overlayDarkMode", false);
         builder.pop();
         SPEC = builder.build();
     }

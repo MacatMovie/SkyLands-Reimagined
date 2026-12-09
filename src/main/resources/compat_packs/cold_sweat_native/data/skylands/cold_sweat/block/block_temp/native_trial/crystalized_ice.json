@@ -1,0 +1,24 @@
+{
+  "required_mods": [
+    "skylands",
+    "cold_sweat"
+  ],
+  "block": {
+    "blocks": [
+      "skylands:cristalizedice"
+    ]
+  },
+  "temperature": -18,
+  "range": 4,
+  "units": "F",
+  "max_effect": 72,
+  "min_temp": 0,
+  "fade": true,
+  "logarithmic": false,
+  "neoforge:conditions": [
+    {
+      "type": "skylands:cold_sweat_trial",
+      "profile": "always"
+    }
+  ]
+}

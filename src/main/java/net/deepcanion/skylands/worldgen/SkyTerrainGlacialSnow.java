@@ -18,12 +18,12 @@ final class SkyTerrainGlacialSnow {
 
     static void decorate(WorldGenLevel level, long seed, int chunkX, int chunkZ) {
         BlockPos.MutableBlockPos cursor=new BlockPos.MutableBlockPos();
-        int upper=Math.min(level.getMaxBuildHeight()-2,SkyIslandShape.MAX_Y+50);
+        int upper=Math.min(level.getMaxBuildHeight()-2,SkyIslandShape.maxY()+50);
         // Glaciated foliage may overhang a neighboring island. Snow may only
         // accumulate on explicitly Glaciated blocks, never on any generic
         // leaves, ice or diorite sharing the same vertical x/z column.
         for(int x=chunkX;x<chunkX+16;x++)for(int z=chunkZ;z<chunkZ+16;z++) {
-            for(int y=upper-1;y>=SkyIslandShape.MIN_Y;y--) {
+            for(int y=upper-1;y>=SkyIslandShape.minY();y--) {
                 cursor.set(x,y,z);
                 BlockState support=level.getBlockState(cursor);
                 boolean foliage=support.is(ModBlocks.GLACIATED_LEAVES.get());

@@ -1,5 +1,6 @@
 package net.deepcanion.skylands.mixin;
 
+import net.deepcanion.skylands.worldgen.VerticalLayout;
 import java.util.Collections;
 import java.util.WeakHashMap;
 import java.util.Map;
@@ -41,8 +42,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  */
 @Mixin(SkyLightEngine.class)
 public abstract class SplitSkyLightEngineMixin {
-    @Unique private static final int SKYLANDS$TOP_Y = 239;
-    @Unique private static final int SKYLANDS$MARKER_Y = 270;
 
     /**
      * A per-physical-chunk state replaces the previous 8,192-column LRU.
@@ -171,7 +170,7 @@ public abstract class SplitSkyLightEngineMixin {
     @Unique
     private boolean skylands$guardMissingSkySection(LayerLightSectionStorage<?> storage,
             long packedPos, String operation) {
-        if (!SkyLandsSkyLight.splitMode()) return false;
+        if (!SkyLandsSkyLight.vanillaSplitMode()) return false;
         // For the common case, do not examine the world or log anything.
         LightStorageAccess access = (LightStorageAccess) storage;
         if (access.skylands$hasLightSection(SectionPos.blockToSection(packedPos))) return false;
@@ -183,7 +182,7 @@ public abstract class SplitSkyLightEngineMixin {
     /** Drop chunk state when vanilla disables lighting for a still-live chunk. */
     @Inject(method = "setLightEnabled", at = @At("TAIL"))
     private void skylands$forgetDisabledChunk(ChunkPos chunkPos, boolean enabled, CallbackInfo ci) {
-        if (enabled || !SkyLandsSkyLight.splitMode()) return;
+        if (enabled || !SkyLandsSkyLight.vanillaSplitMode()) return;
         LightChunkGetter getter = ((LightEngineAccess) this).skylands$getChunkSource();
         LightChunk chunk = getter.getChunkForLighting(chunkPos.x, chunkPos.z);
         if (chunk != null) skylands$chunkStates().remove(chunk);
@@ -193,7 +192,7 @@ public abstract class SplitSkyLightEngineMixin {
 
     @Inject(method = "propagateLightSources", at = @At("TAIL"))
     private void skylands$seedBelowIslands(ChunkPos chunkPos, CallbackInfo ci) {
-        if (!SkyLandsSkyLight.splitMode()) return;
+        if (!SkyLandsSkyLight.vanillaSplitMode()) return;
         LightEngineAccess access = (LightEngineAccess) this;
         LightChunkGetter getter = access.skylands$getChunkSource();
         if (!skylands$overworld(getter)) return;
@@ -203,7 +202,7 @@ public abstract class SplitSkyLightEngineMixin {
         ChunkSkyLightSources vanillaSources = chunk.getSkyLightSources();
         for (int localX = 0; localX < 16; localX++) {
             for (int localZ = 0; localZ < 16; localZ++) {
-                if (vanillaSources.getLowestSourceY(localX, localZ) <= SKYLANDS$TOP_Y) continue;
+                if (vanillaSources.getLowestSourceY(localX, localZ) <= (VerticalLayout.splitY() - 1)) continue;
                 skylands$refreshColumn(access, chunk, chunkPos.getMinBlockX() + localX,
                         chunkPos.getMinBlockZ() + localZ, false);
             }
@@ -212,7 +211,7 @@ public abstract class SplitSkyLightEngineMixin {
 
     @Inject(method = "checkNode", at = @At("TAIL"))
     private void skylands$refreshAfterBlockChange(long position, CallbackInfo ci) {
-        if (!SkyLandsSkyLight.splitMode() || BlockPos.getY(position) > SKYLANDS$TOP_Y) return;
+        if (!SkyLandsSkyLight.vanillaSplitMode() || BlockPos.getY(position) > (VerticalLayout.splitY() - 1)) return;
         LightEngineAccess access = (LightEngineAccess) this;
         LightChunkGetter getter = access.skylands$getChunkSource();
         if (!skylands$overworld(getter)) return;
@@ -221,7 +220,7 @@ public abstract class SplitSkyLightEngineMixin {
         ChunkPos chunkPos = new ChunkPos(SectionPos.blockToSectionCoord(x), SectionPos.blockToSectionCoord(z));
         LightChunk chunk = getter.getChunkForLighting(chunkPos.x, chunkPos.z);
         if (chunk == null || !skylands$hasSkyIsland(chunk)) return;
-        if (chunk.getSkyLightSources().getLowestSourceY(x & 15, z & 15) <= SKYLANDS$TOP_Y) return;
+        if (chunk.getSkyLightSources().getLowestSourceY(x & 15, z & 15) <= (VerticalLayout.splitY() - 1)) return;
         skylands$refreshColumn(access, chunk, x, z, true);
     }
 
@@ -236,7 +235,7 @@ public abstract class SplitSkyLightEngineMixin {
         // initialization must never prevent detection after generation.
         if (skylands$chunkStates().containsKey(chunk)) return true;
         if (!(chunk instanceof ChunkAccess access)) return false;
-        int startSection = Math.max(0, access.getSectionIndex(SKYLANDS$MARKER_Y));
+        int startSection = Math.max(0, access.getSectionIndex(VerticalLayout.minIslandY()));
         for (int section = startSection; section < access.getSectionsCount(); section++) {
             if (access.getSection(section).maybeHas(state -> state.is(SkyLandsSkyLight.HIGH_ISLAND_MARKERS))) {
                 skylands$stateFor(chunk);
@@ -249,7 +248,7 @@ public abstract class SplitSkyLightEngineMixin {
     @Unique private void skylands$refreshColumn(LightEngineAccess engine,
             LightChunk chunk, int x, int z, boolean allowRemoval) {
         LightStorageAccess storage = (LightStorageAccess) engine.skylands$getStorage();
-        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos(x, SKYLANDS$TOP_Y, z);
+        BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos(x, (VerticalLayout.splitY() - 1), z);
         boolean directlyExposed = true;
         boolean newlyLit = false;
         long upperChanged = 0L;
@@ -258,10 +257,10 @@ public abstract class SplitSkyLightEngineMixin {
         SkyLightChunkState chunkState = skylands$stateFor(chunk);
         int lastBottom = chunkState.getBottom(x, z);
         Integer oldBottom = lastBottom == SkyLightChunkState.UNTRACKED ? null : lastBottom;
-        int directBottom = SKYLANDS$TOP_Y + 1;
+        int directBottom = (VerticalLayout.splitY() - 1) + 1;
 
 
-        for (int y = SKYLANDS$TOP_Y; y >= minY; y--) {
+        for (int y = (VerticalLayout.splitY() - 1); y >= minY; y--) {
             pos.setY(y);
             BlockState state = chunk.getBlockState(pos);
             if (state.getLightBlock(chunk, pos) != 0) {
@@ -294,7 +293,7 @@ public abstract class SplitSkyLightEngineMixin {
         // Retain only a known virtual source boundary: do not claim ownership
         // of naturally bright vanilla columns which we never modified.
         // No LRU eviction can lose this boundary while the chunk is loaded.
-        if (directBottom <= SKYLANDS$TOP_Y && (oldBottom != null || newlyLit)) {
+        if (directBottom <= (VerticalLayout.splitY() - 1) && (oldBottom != null || newlyLit)) {
             chunkState.setBottom(x, z, directBottom);
         } else if (allowRemoval && oldBottom != null) {
             chunkState.setBottom(x, z, SkyLightChunkState.UNTRACKED);

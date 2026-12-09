@@ -25,7 +25,7 @@ final class SkyTerrainLavicChains {
         /** Return only Lavic island shapes; empty if site is absent or another biome. */
         List<SkyIslandShape.Island> resolve(int gx, int gz);
     }
-    private record SiteKey(long seed,int gx,int gz,boolean neighbors) { }
+    private record SiteKey(long seed,int gx,int gz,boolean neighbors, int offset) { }
     private static final ThreadLocal<LinkedHashMap<SiteKey,List<Chain>>> CACHE =
             ThreadLocal.withInitial(() -> new LinkedHashMap<>(128,.75f,true) {
                 @Override protected boolean removeEldestEntry(Map.Entry<SiteKey,List<Chain>> entry) {
@@ -40,7 +40,7 @@ final class SkyTerrainLavicChains {
 
     static List<Chain> fromSite(long seed, int gx, int gz, List<SkyIslandShape.Island> islands,
                                 NeighbourIslands neighbors) {
-        SiteKey key = new SiteKey(seed,gx,gz,neighbors!=null);
+        SiteKey key = new SiteKey(seed,gx,gz,neighbors!=null,VerticalLayout.offset());
         var cached = CACHE.get().get(key);
         if (cached!=null) return cached;
         List<Chain> created=generateSite(seed,gx,gz,islands,neighbors);
@@ -157,7 +157,7 @@ final class SkyTerrainLavicChains {
             int[] belowTop={5,9,14,20,28};
             for(int offset:belowTop) {
                 int y=top-offset;
-                if(y<SkyIslandShape.MIN_Y+8 || y>SkyIslandShape.MAX_Y-8)continue;
+                if(y<SkyIslandShape.minY()+8 || y>SkyIslandShape.maxY()-8)continue;
                 if(column.solid(y) && !beyond.solid(y)) {
                     if(targetY<0)return new Point(x,y,z);
                     int delta=Math.abs(y-targetY);
@@ -237,7 +237,7 @@ final class SkyTerrainLavicChains {
 
     private static int put(WorldGenLevel level,BlockPos.MutableBlockPos pos,int x,int y,int z,
                            int cx,int cz,BlockState material) {
-        if(x<cx||x>cx+15||z<cz||z>cz+15||y<SkyIslandShape.MIN_Y||y>SkyIslandShape.MAX_Y)return 0;
+        if(x<cx||x>cx+15||z<cz||z>cz+15||y<SkyIslandShape.minY()||y>SkyIslandShape.maxY())return 0;
         pos.set(x,y,z);
         if(!level.ensureCanWrite(pos) || !level.getBlockState(pos).isAir())return 0;
         return level.setBlock(pos,material,Block.UPDATE_CLIENTS)?1:0;

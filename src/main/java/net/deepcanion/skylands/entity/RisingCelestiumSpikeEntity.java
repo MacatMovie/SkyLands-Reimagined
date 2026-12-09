@@ -39,14 +39,14 @@ public final class RisingCelestiumSpikeEntity extends FallingBlockEntity {
         super(type, level);
     }
 
-    public static void spawn(ServerLevel level, BlockPos pos, BlockState state) {
-        if (!(state.getBlock() instanceof CelestiumSpikeBlock)) return;
+    public static boolean spawn(ServerLevel level, BlockPos pos, BlockState state) {
+        if (!(state.getBlock() instanceof CelestiumSpikeBlock)) return false;
         RisingCelestiumSpikeEntity entity = new RisingCelestiumSpikeEntity(
                 ModEntities.RISING_CELESTIUM_SPIKE.get(), level);
         entity.risingBlockState = state;
         entity.setPos(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D);
         entity.setStartPos(pos);
-        level.addFreshEntity(entity);
+        return level.addFreshEntity(entity);
     }
 
     @Override
@@ -116,7 +116,7 @@ public final class RisingCelestiumSpikeEntity extends FallingBlockEntity {
         BlockState placed = flying.setValue(WaterloggedAttachedBlock.WATERLOGGED,
                 old.getFluidState().is(Fluids.WATER));
         if (!placed.canSurvive(level(), target)) return false;
-        return level().setBlock(target, placed, Block.UPDATE_ALL);
+        return level().setBlock(target, ((CelestiumSpikeBlock) placed.getBlock()).refreshSegment(placed, level(), target), Block.UPDATE_ALL);
     }
 
     private void impact() {

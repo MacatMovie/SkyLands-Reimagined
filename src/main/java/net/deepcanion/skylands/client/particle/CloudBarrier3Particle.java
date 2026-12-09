@@ -57,6 +57,15 @@ public final class CloudBarrier3Particle extends TextureSheetParticle {
         return net.minecraft.client.renderer.LightTexture.FULL_SKY;
     }
 
+    /** Ambient clouds are visual only. Avoid the base Particle.move collision
+     * path (including moving-sublevel collision hooks) for our 80-block box.
+     * setPos retains the native bounding box and interpolated positions; the
+     * inherited tick still owns age, expiry, friction and previous coordinates.
+     */
+    @Override public void move(double dx, double dy, double dz) {
+        setPos(x + dx, y + dy, z + dz);
+    }
+
     @Override public void tick() {
         super.tick();
         alpha = 0.85F * Math.min(Mth.clamp(age / 80F, 0F, 1F),

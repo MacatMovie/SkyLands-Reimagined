@@ -55,6 +55,14 @@ import javax.annotation.Nullable;
 import java.util.EnumSet;
 
 public class GlaciatedDragonEntity extends Monster implements RangedAttackMob, GeoEntity {
+    /** Conservative visual bounds for animated geometry; never changes the collision hitbox. */
+    @Override
+    public net.minecraft.world.phys.AABB getBoundingBoxForCulling() {
+        return super.getBoundingBoxForCulling().minmax(new net.minecraft.world.phys.AABB(
+                getX() - 8.5, getY() + (-2.5), getZ() - 8.5,
+                getX() + 8.5, getY() + 7.0, getZ() + 8.5));
+    }
+
 	public static final EntityDataAccessor<Boolean> SHOOT = SynchedEntityData.defineId(GlaciatedDragonEntity.class, EntityDataSerializers.BOOLEAN);
 	public static final EntityDataAccessor<String> ANIMATION = SynchedEntityData.defineId(GlaciatedDragonEntity.class, EntityDataSerializers.STRING);
 	public static final EntityDataAccessor<String> TEXTURE = SynchedEntityData.defineId(GlaciatedDragonEntity.class, EntityDataSerializers.STRING);

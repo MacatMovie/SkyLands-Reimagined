@@ -14,7 +14,7 @@ public final class ClientAmbientWind {
         var player = client.player;
         if (level == null || player == null || client.isPaused() || !CloudConfig.SPEC.isLoaded()
                 || !CloudConfig.HIGH_ALTITUDE_WIND.get() || !Level.OVERWORLD.equals(level.dimension())
-                || player.getY() <= 195 || level.random.nextFloat() >= 0.1F) return;
+                || player.getY() <= net.deepcanion.skylands.worldgen.VerticalLayout.at(195) || level.random.nextFloat() >= 0.1F) return;
         level.addParticle(ModParticles.WIND.get(),
                 player.getX() + level.random.nextDouble() * 32 - 16,
                 player.getY() + level.random.nextDouble() * 32 - 16,

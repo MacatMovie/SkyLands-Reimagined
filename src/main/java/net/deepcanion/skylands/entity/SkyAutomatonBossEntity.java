@@ -30,6 +30,14 @@ import net.deepcanion.skylands.registry.ModItems;
 import net.deepcanion.skylands.registry.ModEntities;
 
 public class SkyAutomatonBossEntity extends Monster {
+    /** Conservative visual bounds for animated geometry; never changes the collision hitbox. */
+    @Override
+    public net.minecraft.world.phys.AABB getBoundingBoxForCulling() {
+        return super.getBoundingBoxForCulling().minmax(new net.minecraft.world.phys.AABB(
+                getX() - 3.0, getY() + (-1.0), getZ() - 3.0,
+                getX() + 3.0, getY() + 6.0, getZ() + 3.0));
+    }
+
 
 
 	public SkyAutomatonBossEntity(EntityType<SkyAutomatonBossEntity> type, Level world) {

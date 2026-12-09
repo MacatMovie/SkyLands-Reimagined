@@ -1,0 +1,31 @@
+{
+  "required_mods": [
+    "skylands",
+    "cold_sweat"
+  ],
+  "type": "armor",
+  "item": {
+    "items": [
+      "skylands:flame_helmet"
+    ]
+  },
+  "insulation": {
+    "heat": 10,
+    "cold": 0
+  },
+  "attributes": {
+    "cold_sweat:burning_point": [
+      {
+        "name": "skylands:flame_helmet_burning_point",
+        "amount": 0.4,
+        "operation": "add_value"
+      }
+    ]
+  },
+  "neoforge:conditions": [
+    {
+      "type": "skylands:cold_sweat_trial",
+      "profile": "helmet"
+    }
+  ]
+}

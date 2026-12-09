@@ -152,11 +152,11 @@ final class SkyAridRockFormationSites {
             // Y guess that would put rock pillars above a cavern or void.
             var column=island.column(x,z);
             int surface=-1;
-            for(int y=island.maxY();y>Math.max(SkyIslandShape.MIN_Y+8,
+            for(int y=island.maxY();y>Math.max(SkyIslandShape.minY()+8,
                     (int)island.centerY()-12);y--) {
                 if(column.solid(y)) {surface=y;break;}
             }
-            if(surface<0 || surface>SkyIslandShape.MAX_Y-35)continue;
+            if(surface<0 || surface>SkyIslandShape.maxY()-35)continue;
             double roll=SkyTerrainPatterns.unit(SkyTerrainPatterns.mix(salt,3,0,0,1));
             int kind=roll<.52?HOODOO:roll<.91?BUTTE:ARCH;
             int radius=(kind==HOODOO?3:kind==BUTTE?5:8)
@@ -167,7 +167,7 @@ final class SkyAridRockFormationSites {
                     *(kind==HOODOO?11:kind==BUTTE?14:8));
             double facing=2*Math.PI*SkyTerrainPatterns.unit(
                     SkyTerrainPatterns.mix(salt,6,0,0,1));
-            if(surface+height+2>SkyIslandShape.MAX_Y)continue;
+            if(surface+height+2>SkyIslandShape.maxY())continue;
             int leftFootOffset=0, rightFootOffset=0;
             if(kind==ARCH) {
                 // Measure BOTH actual pier surfaces. A central summit is not
@@ -182,7 +182,7 @@ final class SkyAridRockFormationSites {
                 leftFootOffset=leftY-surface;
                 rightFootOffset=rightY-surface;
                 if(surface+height+Math.max(leftFootOffset,rightFootOffset)+2
-                        >SkyIslandShape.MAX_Y)continue;
+                        >SkyIslandShape.maxY())continue;
             }
             // No identical overlapping monuments. Nearby formations can form
             // loose clusters without creating one giant square rock block.
@@ -205,11 +205,11 @@ final class SkyAridRockFormationSites {
                 if(SkyTerrainSubregions.arid(worldSeed,px,pz).rockyHighlands()>.64) {
                     var partnerColumn=island.column(px,pz);
                     int py=-1;
-                    for(int yy=Math.min(island.maxY(),SkyIslandShape.MAX_Y-30);
+                    for(int yy=Math.min(island.maxY(),SkyIslandShape.maxY()-30);
                             yy>surface-10;yy--) {
                         if(partnerColumn.solid(yy)){py=yy;break;}
                     }
-                    if(py>=surface-9 && py+height<=SkyIslandShape.MAX_Y-2) {
+                    if(py>=surface-9 && py+height<=SkyIslandShape.maxY()-2) {
                         int pr=Math.max(3,(int)Math.round(radius*.68));
                         int ph=Math.max(10,(int)Math.round(height*.78));
                         list.add(new Form(px,py,pz,pr,ph,BUTTE,facing+.6,
@@ -225,7 +225,7 @@ final class SkyAridRockFormationSites {
     private static int surfaceNear(SkyIslandShape.Island island,int x,int z,int referenceY) {
         var column=island.column(x,z);
         int top=Math.min(island.maxY(),referenceY+9);
-        int bottom=Math.max(SkyIslandShape.MIN_Y,referenceY-9);
+        int bottom=Math.max(SkyIslandShape.minY(),referenceY-9);
         for(int yy=top;yy>=bottom;yy--) {
             if(column.solid(yy))return yy;
         }

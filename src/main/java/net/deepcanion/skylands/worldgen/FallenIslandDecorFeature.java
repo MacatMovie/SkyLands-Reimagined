@@ -168,7 +168,7 @@ public final class FallenIslandDecorFeature extends Feature<NoneFeatureConfigura
 
     private static Surface surface(WorldGenLevel level, SkyTerrainPalette[] palettes, int x, int z) {
         int y = SmallFallenIslandFeature.groundSurface(level, x, z);
-        if (y > 235 || y < level.getMinBuildHeight() + 2) return null;
+        if (y > VerticalLayout.at(235) || y < level.getMinBuildHeight() + 2) return null;
         BlockPos.MutableBlockPos probe = new BlockPos.MutableBlockPos();
         // Plants can occupy the upper position and some templates have a
         // non-native grass/dirt layer immediately above their core substrate.

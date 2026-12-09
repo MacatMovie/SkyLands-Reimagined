@@ -36,7 +36,7 @@ final class FallenIslandSkyLink {
                 int sz = SkyIslandShape.siteZ(seed, gx, gz);
                 if (Math.abs(sx - x) > 290 || Math.abs(sz - z) > 290) continue;
                 Holder<Biome> anchor = biomes.getNoiseBiome(QuartPos.fromBlock(sx),
-                        QuartPos.fromBlock(350), QuartPos.fromBlock(sz), sampler);
+                        QuartPos.fromBlock(VerticalLayout.sampleY()), QuartPos.fromBlock(sz), sampler);
                 String theme = SkyTerrainFeature.themeOf(anchor);
                 if (theme == null) continue;
                 for (SkyIslandShape.Island island : SkyIslandShape.sites(seed, gx, gz, theme)) {

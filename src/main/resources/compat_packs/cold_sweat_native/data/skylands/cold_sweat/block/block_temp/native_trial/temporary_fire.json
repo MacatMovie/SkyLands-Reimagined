@@ -1,0 +1,24 @@
+{
+  "required_mods": [
+    "skylands",
+    "cold_sweat"
+  ],
+  "block": {
+    "blocks": [
+      "skylands:temporary_fire"
+    ]
+  },
+  "temperature": 15,
+  "range": 7,
+  "units": "F",
+  "max_effect": 45,
+  "max_temp": 400,
+  "fade": true,
+  "logarithmic": false,
+  "neoforge:conditions": [
+    {
+      "type": "skylands:cold_sweat_trial",
+      "profile": "always"
+    }
+  ]
+}

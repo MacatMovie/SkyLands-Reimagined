@@ -1,5 +1,6 @@
 package net.deepcanion.skylands.mixin;
 
+import net.deepcanion.skylands.worldgen.VerticalLayout;
 import java.lang.ref.WeakReference;
 import java.util.concurrent.ConcurrentHashMap;
 import net.deepcanion.skylands.lighting.SkyLandsSkyLight;
@@ -31,7 +32,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
  */
 @Mixin(SkyLightSectionStorage.class)
 public abstract class SplitSkyLightSectionStorageMixin {
-    @Unique private static final int SKYLANDS$SPLIT_Y = 240;
     @Unique private static final int SKYLANDS$FADE_BLOCKS = 16;
     @Unique private static final int SKYLANDS$CACHE_LIMIT = 512;
 
@@ -56,9 +56,9 @@ public abstract class SplitSkyLightSectionStorageMixin {
 
     @Inject(method = "getLightValue(J)I", at = @At("RETURN"), cancellable = true)
     private void skylands$fillMissingSkyAir(long packedPos, CallbackInfoReturnable<Integer> cir) {
-        if (!SkyLandsSkyLight.splitMode()) return;
+        if (!SkyLandsSkyLight.vanillaSplitMode()) return;
         int y = BlockPos.getY(packedPos);
-        if (y >= SKYLANDS$SPLIT_Y) return;
+        if (y >= VerticalLayout.splitY()) return;
 
         // No change to the light stored in ordinary occupied sections. This
         // also prevents unexpectedly illuminating enclosed island caves.
@@ -68,7 +68,7 @@ public abstract class SplitSkyLightSectionStorageMixin {
         // One light-level step per block at the upper edge, instead of a
         // sudden 0 -> 15 entity/hand lighting change at an arbitrary height.
         // At Y<=224 the virtual air returns full skylight; above 239 none.
-        int virtualLight = Math.min(15, 15 * (SKYLANDS$SPLIT_Y - y - 1)
+        int virtualLight = Math.min(15, 15 * (VerticalLayout.splitY() - y - 1)
                 / (SKYLANDS$FADE_BLOCKS - 1));
         if (virtualLight <= cir.getReturnValue()) return;
 
@@ -86,7 +86,7 @@ public abstract class SplitSkyLightSectionStorageMixin {
         // A live air check prevents a false positive while sections are being
         // initialized or modified; no blocks are made transparent here.
         if (!chunk.getBlockState(BlockPos.of(packedPos)).isAir()) return;
-        if (chunk.getSkyLightSources().getLowestSourceY(x & 15, z & 15) <= SKYLANDS$SPLIT_Y - 1) return;
+        if (chunk.getSkyLightSources().getLowestSourceY(x & 15, z & 15) <= VerticalLayout.splitY() - 1) return;
 
         // Only positives are cached. Verify the live chunk identity to avoid
         // a stale hit when a chunk at the same coordinates gets reloaded.
@@ -106,7 +106,7 @@ public abstract class SplitSkyLightSectionStorageMixin {
     }
 
     @Unique private static boolean skylands$containsIsland(ChunkAccess chunk) {
-        int start = Math.max(0, chunk.getSectionIndex(270));
+        int start = Math.max(0, chunk.getSectionIndex(VerticalLayout.minIslandY()));
         for (int section = start; section < chunk.getSectionsCount(); section++) {
             if (chunk.getSection(section).maybeHas(s -> s.is(SkyLandsSkyLight.HIGH_ISLAND_MARKERS))) {
                 return true;

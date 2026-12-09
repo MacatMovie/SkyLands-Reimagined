@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "net.deepcanion.skylands.mixin.coldsweat",
+  "plugin": "net.deepcanion.skylands.compat.ColdSweatMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["ColdSweatRegistryObserverMixin"],
+  "injectors": {"defaultRequire": 1}
+}
