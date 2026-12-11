@@ -42,6 +42,7 @@ public final class WarmthFoodItem extends Item {
     @Override public void appendHoverText(ItemStack stack, TooltipContext context,
             java.util.List<net.minecraft.network.chat.Component> lines, net.minecraft.world.item.TooltipFlag flag) {
         super.appendHoverText(stack, context, lines, flag);
+        if (net.deepcanion.skylands.client.TemperatureClientRules.nativeColdSweatItem(drink ? "warmth_potion" : "hot_radish")) return;
         lines.add(net.minecraft.network.chat.Component.translatable("item.skylands.temperature_consumable.cold", drink ? "3:00" : (net.deepcanion.skylands.client.TemperatureClientRules.rawFoodProtectionSeconds() == 30 ? "0:30" : "0:02"))
                 .withStyle(style -> style.withColor(0xFFA13D)));
     }

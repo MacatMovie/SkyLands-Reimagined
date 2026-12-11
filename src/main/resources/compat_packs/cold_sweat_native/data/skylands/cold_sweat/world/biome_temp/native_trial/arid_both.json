@@ -6,9 +6,9 @@
   "biomes": [
     "skylands:floating_arid_islands"
   ],
-  "min_temp": -5,
-  "max_temp": 49,
-  "units": "C",
+  "min_temp": 25,
+  "max_temp": 120,
+  "units": "F",
   "is_offset": false,
   "neoforge:conditions": [
     {

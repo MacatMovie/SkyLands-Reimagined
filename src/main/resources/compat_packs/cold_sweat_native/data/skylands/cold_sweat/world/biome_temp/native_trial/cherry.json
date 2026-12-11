@@ -6,9 +6,9 @@
   "biomes": [
     "skylands:floating_cherry_grove_islands"
   ],
-  "min_temp": 10,
-  "max_temp": 23,
-  "units": "C",
+  "min_temp": 62,
+  "max_temp": 86,
+  "units": "F",
   "is_offset": false,
   "neoforge:conditions": [
     {

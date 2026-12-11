@@ -6,9 +6,9 @@
   "biomes": [
     "skylands:floating_glaciated_islands"
   ],
-  "min_temp": -28,
-  "max_temp": -12,
-  "units": "C",
+  "min_temp": 0,
+  "max_temp": 23,
+  "units": "F",
   "is_offset": false,
   "neoforge:conditions": [
     {

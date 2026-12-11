@@ -6,9 +6,9 @@
   "biomes": [
     "skylands:floating_swamp_islands"
   ],
-  "min_temp": 16,
-  "max_temp": 28,
-  "units": "C",
+  "min_temp": 70,
+  "max_temp": 84,
+  "units": "F",
   "is_offset": false,
   "neoforge:conditions": [
     {

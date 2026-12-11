@@ -38,6 +38,7 @@ public final class CoolingPotionItem extends Item {
     @Override public void appendHoverText(ItemStack stack, TooltipContext context,
             java.util.List<net.minecraft.network.chat.Component> lines, net.minecraft.world.item.TooltipFlag flag) {
         super.appendHoverText(stack, context, lines, flag);
+        if (net.deepcanion.skylands.client.TemperatureClientRules.nativeColdSweatItem("cooling_potion")) return;
         lines.add(net.minecraft.network.chat.Component.translatable("item.skylands.temperature_consumable.heat", "3:00")
                 .withStyle(style -> style.withColor(0x54CDDF)));
     }

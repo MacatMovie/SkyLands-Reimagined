@@ -14,11 +14,11 @@
       ]
     }
   },
-  "temperature": -45,
+  "temperature": -30,
   "range": 7,
-  "units": "F",
-  "max_effect": 60,
-  "min_temp": "temperate",
+  "units": "f",
+  "max_effect": 45,
+  "min_temp": -400,
   "fade": true,
   "logarithmic": false,
   "neoforge:conditions": [

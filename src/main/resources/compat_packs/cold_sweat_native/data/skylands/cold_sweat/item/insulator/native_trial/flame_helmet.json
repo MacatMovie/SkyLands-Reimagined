@@ -10,14 +10,14 @@
     ]
   },
   "insulation": {
-    "heat": 20,
+    "heat": 10,
     "cold": 0
   },
   "attributes": {
     "cold_sweat:burning_point": [
       {
         "name": "skylands:flame_helmet_burning_point",
-        "amount": 0.9,
+        "amount": 0.4,
         "operation": "add_value"
       }
     ]

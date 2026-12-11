@@ -6,9 +6,9 @@
   "biomes": [
     "skylands:floating_golden_islands"
   ],
-  "min_temp": 12,
-  "max_temp": 25,
-  "units": "C",
+  "min_temp": 58,
+  "max_temp": 82,
+  "units": "F",
   "is_offset": false,
   "neoforge:conditions": [
     {

@@ -13,7 +13,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
@@ -105,7 +104,7 @@ public final class TemperatureCompatibility {
         // Native registry data owns temperatures; never apply the legacy player offsets on top.
         if (ColdSweatNativeTrial.active()) {
             clearAttributes(player);
-            applyNativeConsumables(player);
+            clearNativeConsumables(player);
             ColdSweatNativeTrial.checkConfig();
             return;
         }
@@ -399,28 +398,8 @@ public final class TemperatureCompatibility {
         }
     }
 
-    /** Temporary native Cold Sweat traits: protect in the intended direction
-     * without shifting base/core temperature. Keep the same tolerance as the
-     * helmet, but stop further buildup while the consumable lasts. A matching
-     * native helmet already supplies the tolerance; do not add it twice.
-     * Dampening still applies with that helmet equipped (Cold Sweat caps the
-     * positive damping response at 100%), so a consumable never becomes weaker
-     * simply because a player equips their helmet. */
-    private static void applyNativeConsumables(ServerPlayer player) {
-        int nativeItems = ColdSweatNativeTrial.nativeItems();
-        var head = player.getItemBySlot(EquipmentSlot.HEAD);
-        boolean frostHelmet = (nativeItems & ColdSweatNativeTrial.itemBit("frost_helmet")) != 0
-                && head.is(net.deepcanion.skylands.registry.ModItems.FROST_HELMET.get());
-        boolean flameHelmet = (nativeItems & ColdSweatNativeTrial.itemBit("flame_helmet")) != 0
-                && head.is(net.deepcanion.skylands.registry.ModItems.FLAME_HELMET.get());
-        boolean warmth = player.hasEffect(ModEffects.WARMTH);
-        boolean cooling = player.hasEffect(ModEffects.COOLING);
-        attribute(player, "cold_sweat:freezing_point", NATIVE_CONSUMABLE, warmth && !frostHelmet ? -0.9 : 0);
-        attribute(player, "cold_sweat:burning_point", NATIVE_CONSUMABLE, cooling && !flameHelmet ? 0.9 : 0);
-        attribute(player, "cold_sweat:cold_dampening", NATIVE_CONSUMABLE, warmth ? 1.0 : 0);
-        attribute(player, "cold_sweat:heat_dampening", NATIVE_CONSUMABLE, cooling ? 1.0 : 0);
-    }
-
+    /** Remove obsolete custom modifiers when upgrading from the earlier
+     * native integration. Cold Sweat now owns all native consumable effects. */
     private static void clearNativeConsumables(ServerPlayer player) {
         attribute(player, "cold_sweat:freezing_point", NATIVE_CONSUMABLE, 0);
         attribute(player, "cold_sweat:burning_point", NATIVE_CONSUMABLE, 0);

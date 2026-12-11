@@ -141,10 +141,20 @@ public final class ColdSweatNativeTrial {
     }
 
     public static FoodProperties food(FoodProperties original, LivingEntity entity, String itemId) {
-        // Keep the existing visible status effect as the refreshable timer for
-        // directional native Cold Sweat attributes. The native food entries
-        // retain their IDs but no longer shift body temperature directly.
-        if (original == null || !longerFoodProtection(entity)
+        // A registered native food entry owns the temperature effect. Do not
+        // also grant Sky Lands' Warmth/Cooling status effects. Keep the existing
+        // fallback behavior for versions without an accepted native entry.
+        if (original == null) return original;
+        if (nativeFood(entity, itemId)) {
+            var effects = original.effects().stream().filter(entry -> {
+                var effect = entry.effect();
+                return effect.getEffect().value() != ModEffects.WARMTH.value()
+                        && effect.getEffect().value() != ModEffects.COOLING.value();
+            }).toList();
+            return new FoodProperties(original.nutrition(), original.saturation(), original.canAlwaysEat(),
+                    original.eatSeconds(), original.usingConvertsTo(), effects);
+        }
+        if (!longerFoodProtection(entity)
                 || !(itemId.equals("hot_radish") || itemId.equals("frost_berries"))) return original;
         var effects = original.effects().stream().map(entry -> {
             var effect = entry.effect();
