@@ -8,11 +8,12 @@
       "skylands:frost_berries"
     ]
   },
-  "temperature": -15,
+  "temperature": 0,
   "neoforge:conditions": [
     {
       "type": "skylands:cold_sweat_trial",
       "profile": "always"
     }
-  ]
+  ],
+  "duration": 600
 }

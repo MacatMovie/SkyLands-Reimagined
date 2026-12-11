@@ -6,8 +6,8 @@
   "biomes": [
     "skylands:floating_lavic_islands"
   ],
-  "min_temp": 40,
-  "max_temp": 57,
+  "min_temp": 48,
+  "max_temp": 60,
   "units": "C",
   "is_offset": false,
   "neoforge:conditions": [

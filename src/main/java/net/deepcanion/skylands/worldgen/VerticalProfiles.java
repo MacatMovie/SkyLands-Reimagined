@@ -90,15 +90,17 @@ public final class VerticalProfiles {
             return original;
         }
         if (!initMode) return original;
-        // If a player deliberately disabled a profile on the creation screen, respect that choice.
-        if (original.dataPacks().getDisabled().stream().anyMatch(id -> id.startsWith(PREFIX))) return original;
+        // Internal profiles are chosen through config, not the datapack UI.
+        // The creation screen may have listed unselected profiles as disabled.
         int offset = requestedOffset();
         if (offset == 0) return original;
         ensureProfile(repository, offset);
         var enabled = new ArrayList<>(original.dataPacks().getEnabled());
         enabled.add(PREFIX + offset);
         SkyLands.LOGGER.info("[SkyLands/Height] New world selected +{}", offset);
-        return new WorldDataConfiguration(new DataPackConfig(enabled, original.dataPacks().getDisabled()), original.enabledFeatures());
+        var disabled = new ArrayList<>(original.dataPacks().getDisabled());
+        disabled.removeIf(id -> id.equals(PREFIX + offset));
+        return new WorldDataConfiguration(new DataPackConfig(enabled, disabled), original.enabledFeatures());
     }
     private static int requestedOffset() {
         int configured = GameplayConfig.SPEC.isLoaded() ? GameplayConfig.NEW_WORLD_ISLAND_OFFSET.get() : -1;

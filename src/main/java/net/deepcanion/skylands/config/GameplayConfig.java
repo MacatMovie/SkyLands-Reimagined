@@ -80,7 +80,8 @@ public final class GameplayConfig {
         COLD_SWEAT_INTEGRATION = builder.comment(
                 "Let Cold Sweat handle both heat and cold instead of SkyLands' native hazards.",
                 "Automatically active only when Cold Sweat is installed. Takes priority over the other integrations.",
-                "The optional native Cold Sweat 2.4.5 datapack is experimental; the established adapter remains the default.")
+                "Cold Sweat 2.4.5 uses native temperature definitions automatically; other versions retain the established adapter.",
+                "Restart the world/server after changing the integration or temperature settings when using native Cold Sweat.")
                 .translation("skylands.configuration.coldSweatIntegration").define("coldSweat", true);
         LSO_INTEGRATION = builder.comment(
                 "Let Legendary Survival Overhaul handle heat and cold instead of SkyLands' native hazards.",
@@ -94,7 +95,8 @@ public final class GameplayConfig {
                 .translation("skylands.configuration.frostifulIntegration").define("frostiful", true);
         TEMPERATURE_HELMETS_ENABLED = builder.comment(
                 "Give Frost and Flame Helmets temperature protection (also in integrated mods).",
-                "Disabling this keeps their armor statistics unchanged and hides their protection tooltips.")
+                "Disabling this keeps their armor statistics unchanged and hides their protection tooltips.",
+                "Restart the world/server after changing native Cold Sweat integration or temperature settings.")
                 .translation("skylands.configuration.temperatureHelmetsEnabled").define("temperatureHelmetsEnabled", true);
         builder.pop();
         builder.pop();

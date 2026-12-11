@@ -13,6 +13,12 @@ import net.minecraft.world.level.block.state.BlockState;
 final class SkyTerrainCacti {
     private SkyTerrainCacti() { }
     static boolean place(WorldGenLevel level, RandomSource random, BlockPos root) {
+        // A shared chunk-level gate applies to ordinary foliage, rocky highlands,
+        // dune groves and fallen islands. Retrying placements cannot bypass it.
+        // Keep the existing small-cactus vegetation intact.
+        if (SkyTerrainPatterns.unit(SkyTerrainPatterns.mix(level.getSeed(),
+                Math.floorDiv(root.getX(), 16), 0, Math.floorDiv(root.getZ(), 16),
+                0x5ca7c001L)) >= 0.40) return false;
         SkyCactusSpeciesBlock species = (SkyCactusSpeciesBlock)
                 (random.nextBoolean() ? ModBlocks.SOLERO_CACTUS.get() : ModBlocks.LUNERO_CACTUS.get());
         int height = 3 + random.nextInt(5);

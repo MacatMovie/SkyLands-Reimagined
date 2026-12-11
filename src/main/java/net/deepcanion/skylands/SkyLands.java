@@ -147,12 +147,12 @@ public final class SkyLands {
         event.enqueueWork(() -> {
             ContentSetup.registerFireBehavior();
         });
-        LOGGER.info("[Sky Lands: Reimagined] v0.9.6 common setup complete: {} blocks, {} items. Lithostitched sky biome integration active.",
+        LOGGER.info("[Sky Lands: Reimagined] v0.9.6.1 common setup complete: {} blocks, {} items. Lithostitched sky biome integration active.",
                 ModBlocks.BLOCKS.getEntries().size(), ModItems.ITEMS.getEntries().size());
     }
 
     private void serverStarted(ServerStartedEvent event) {
-        LOGGER.info("[Sky Lands: Reimagined] v0.9.6 server started.");
+        LOGGER.info("[Sky Lands: Reimagined] v0.9.6.1 server started.");
         net.neoforged.fml.ModList.get().getModContainerById("scalablelux").ifPresent(mod -> {
             String version = mod.getModInfo().getVersion().toString();
             boolean supported = net.deepcanion.skylands.compat.ScalableLuxVersions.supported(version);

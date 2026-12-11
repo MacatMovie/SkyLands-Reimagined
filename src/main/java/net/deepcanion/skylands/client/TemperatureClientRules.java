@@ -17,6 +17,10 @@ public final class TemperatureClientRules {
                 & net.deepcanion.skylands.effect.ColdSweatNativeTrial.itemBit(itemId)) != 0;
     }
 
+    public static int rawFoodProtectionSeconds() {
+        return net.deepcanion.skylands.effect.ColdSweatNativeTrial.longerFoodProtection(Minecraft.getInstance().player) ? 30 : 2;
+    }
+
     public static boolean helmetsEnabled() {
         var player = Minecraft.getInstance().player;
         if (player != null && player.getPersistentData().contains(TemperatureSettingsPayload.CLIENT_HELMETS_ENABLED)) {

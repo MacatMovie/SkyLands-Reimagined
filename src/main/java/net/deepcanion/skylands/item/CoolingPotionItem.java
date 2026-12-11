@@ -35,4 +35,11 @@ public final class CoolingPotionItem extends Item {
         return ColdSweatNativeTrial.food(super.getFoodProperties(stack, entity), entity, "cooling_potion");
     }
 
+    @Override public void appendHoverText(ItemStack stack, TooltipContext context,
+            java.util.List<net.minecraft.network.chat.Component> lines, net.minecraft.world.item.TooltipFlag flag) {
+        super.appendHoverText(stack, context, lines, flag);
+        lines.add(net.minecraft.network.chat.Component.translatable("item.skylands.temperature_consumable.heat", "3:00")
+                .withStyle(style -> style.withColor(0x54CDDF)));
+    }
+
 }

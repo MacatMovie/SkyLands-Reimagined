@@ -8,7 +8,7 @@
       "skylands:warmth_potion"
     ]
   },
-  "temperature": 15,
+  "temperature": 0,
   "duration": 3600,
   "neoforge:conditions": [
     {

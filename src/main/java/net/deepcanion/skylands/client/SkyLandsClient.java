@@ -166,6 +166,6 @@ public final class SkyLandsClient {
                 net.deepcanion.skylands.registry.ModItems.GLIDER.get(), SkyLands.id("glider_grounded"),
                 (net.minecraft.client.renderer.item.ItemPropertyFunction) (stack, level, entity, seed) ->
                         entity instanceof net.minecraft.world.entity.player.Player && entity.onGround() ? 1F : 0F));
-        SkyLands.LOGGER.info("[Sky Lands: Reimagined] v0.9.6 client setup complete.");
+        SkyLands.LOGGER.info("[Sky Lands: Reimagined] v0.9.6.1 client setup complete.");
     }
 }

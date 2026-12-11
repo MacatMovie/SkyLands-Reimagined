@@ -43,6 +43,7 @@ public final class TemperatureCompatibility {
     private static final ResourceLocation COLD_POTION = SkyLands.id("temperature/cold_potion");
     private static final ResourceLocation HEAT_CACTUS = SkyLands.id("temperature/heat_cactus");
     private static final ResourceLocation COLD_CACTUS = SkyLands.id("temperature/cold_cactus");
+    private static final ResourceLocation NATIVE_CONSUMABLE = SkyLands.id("temperature/native_consumable");
 
     private static boolean warnedColdSweat, warnedThermoo, warnedLso, warnedLsoAcceleration;
     private static Method thermooAddTemperature, thermooGetTemperature;
@@ -98,14 +99,17 @@ public final class TemperatureCompatibility {
         if (!(event.getEntity() instanceof ServerPlayer player) || player.tickCount % 20 != 0) return;
         if (player.isSpectator() || player.isCreative()) {
             clearAttributes(player);
+            clearNativeConsumables(player);
             return;
         }
-        // Native trial data owns temperatures; never apply the legacy player offsets on top.
+        // Native registry data owns temperatures; never apply the legacy player offsets on top.
         if (ColdSweatNativeTrial.active()) {
             clearAttributes(player);
+            applyNativeConsumables(player);
             ColdSweatNativeTrial.checkConfig();
             return;
         }
+        if (ModList.get().isLoaded("cold_sweat")) clearNativeConsumables(player);
         Mode heat = heatMode();
         Mode cold = coldMode();
         if (heat == Mode.SKYLANDS && cold == Mode.SKYLANDS) {
@@ -393,6 +397,35 @@ public final class TemperatureCompatibility {
             if (current != null) instance.removeModifier(modifierId);
             instance.addTransientModifier(new AttributeModifier(modifierId, amount, AttributeModifier.Operation.ADD_VALUE));
         }
+    }
+
+    /** Temporary native Cold Sweat traits: protect in the intended direction
+     * without shifting base/core temperature. Keep the same tolerance as the
+     * helmet, but stop further buildup while the consumable lasts. A matching
+     * native helmet already supplies the tolerance; do not add it twice.
+     * Dampening still applies with that helmet equipped (Cold Sweat caps the
+     * positive damping response at 100%), so a consumable never becomes weaker
+     * simply because a player equips their helmet. */
+    private static void applyNativeConsumables(ServerPlayer player) {
+        int nativeItems = ColdSweatNativeTrial.nativeItems();
+        var head = player.getItemBySlot(EquipmentSlot.HEAD);
+        boolean frostHelmet = (nativeItems & ColdSweatNativeTrial.itemBit("frost_helmet")) != 0
+                && head.is(net.deepcanion.skylands.registry.ModItems.FROST_HELMET.get());
+        boolean flameHelmet = (nativeItems & ColdSweatNativeTrial.itemBit("flame_helmet")) != 0
+                && head.is(net.deepcanion.skylands.registry.ModItems.FLAME_HELMET.get());
+        boolean warmth = player.hasEffect(ModEffects.WARMTH);
+        boolean cooling = player.hasEffect(ModEffects.COOLING);
+        attribute(player, "cold_sweat:freezing_point", NATIVE_CONSUMABLE, warmth && !frostHelmet ? -0.9 : 0);
+        attribute(player, "cold_sweat:burning_point", NATIVE_CONSUMABLE, cooling && !flameHelmet ? 0.9 : 0);
+        attribute(player, "cold_sweat:cold_dampening", NATIVE_CONSUMABLE, warmth ? 1.0 : 0);
+        attribute(player, "cold_sweat:heat_dampening", NATIVE_CONSUMABLE, cooling ? 1.0 : 0);
+    }
+
+    private static void clearNativeConsumables(ServerPlayer player) {
+        attribute(player, "cold_sweat:freezing_point", NATIVE_CONSUMABLE, 0);
+        attribute(player, "cold_sweat:burning_point", NATIVE_CONSUMABLE, 0);
+        attribute(player, "cold_sweat:cold_dampening", NATIVE_CONSUMABLE, 0);
+        attribute(player, "cold_sweat:heat_dampening", NATIVE_CONSUMABLE, 0);
     }
 
     private static void clearAttributes(ServerPlayer player) {

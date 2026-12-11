@@ -323,7 +323,7 @@ final class SkyTerrainFoliage {
         // Lavic: leafy burnt forest and its plateau transitions, never leafless barrens/rifts.
         // Per-chunk gates keep these useful brewing plants uncommon even in suitable regions.
         for(int theme : new int[] {0,1,3}) {
-            int rarity=theme==0?7:theme==1?8:15;
+            int rarity=theme==0?5:theme==1?8:15;
             if(random.nextInt(rarity)!=0)continue;
             int centerX=chunkX+4+random.nextInt(8),centerZ=chunkZ+4+random.nextInt(8);
             int desired=1+random.nextInt(theme==1?5:3);

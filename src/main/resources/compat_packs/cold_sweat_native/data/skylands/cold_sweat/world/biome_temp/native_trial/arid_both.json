@@ -7,7 +7,7 @@
     "skylands:floating_arid_islands"
   ],
   "min_temp": -5,
-  "max_temp": 42,
+  "max_temp": 49,
   "units": "C",
   "is_offset": false,
   "neoforge:conditions": [

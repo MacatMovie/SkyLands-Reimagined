@@ -17,6 +17,7 @@
     "VerticalRegistryLoaderMixin",
     "VerticalPackSelectionMixin"
   ],
+  "client": ["VerticalProfilePackScreenMixin"],
   "injectors": {
     "defaultRequire": 1
   }

@@ -11,13 +11,13 @@
   },
   "insulation": {
     "heat": 0,
-    "cold": 10
+    "cold": 20
   },
   "attributes": {
     "cold_sweat:freezing_point": [
       {
         "name": "skylands:frost_helmet_freezing_point",
-        "amount": -0.4,
+        "amount": -0.9,
         "operation": "add_value"
       }
     ]

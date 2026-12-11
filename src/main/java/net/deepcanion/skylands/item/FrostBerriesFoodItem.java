@@ -20,4 +20,11 @@ public final class FrostBerriesFoodItem extends Item {
         return ColdSweatNativeTrial.food(super.getFoodProperties(stack, entity), entity, "frost_berries");
     }
 
+    @Override public void appendHoverText(ItemStack stack, TooltipContext context,
+            java.util.List<net.minecraft.network.chat.Component> lines, net.minecraft.world.item.TooltipFlag flag) {
+        super.appendHoverText(stack, context, lines, flag);
+        lines.add(net.minecraft.network.chat.Component.translatable("item.skylands.temperature_consumable.heat", net.deepcanion.skylands.client.TemperatureClientRules.rawFoodProtectionSeconds() == 30 ? "0:30" : "0:02")
+                .withStyle(style -> style.withColor(0x54CDDF)));
+    }
+
 }
